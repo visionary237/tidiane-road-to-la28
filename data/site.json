@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "schema": "road-to-la28/1",
+    "updated": "2026-12-02",
+    "note": "Source de données publique du site. Uniquement des informations vérifiées ou communiquées par le management, jamais de données sportives confidentielles. Peut être remplacée par l'endpoint public de Marine Ford OS (voir assets/config.js)."
+  },
+  "profile": {
+    "name": "Tidiane Diop",
+    "handle": "tidiboy29",
+    "discipline": "Boxe amateur",
+    "weight": "60 kg",
+    "base": "Le Havre (76)",
+    "origin": "Dakar, Sénégal",
+    "clubs": [
+      "ROAD · Ring Olympique Alain Dessaux",
+      "HAC Kickboxing"
+    ],
+    "motto": "PROCESS",
+    "ambition": "Los Angeles 2028, un objectif sportif, pas une qualification acquise.",
+    "titles": [
+      {
+        "year": "2025",
+        "title": "Vice-champion de Normandie",
+        "category": "60 kg",
+        "source": "Communiqué par le management, justificatif officiel à joindre"
+      }
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/tidiboy29/",
+      "tiktok": "https://www.tiktok.com/@tidiboy29"
+    }
+  },
+  "management": {
+    "name": "Marine Ford — Talent Hunter",
+    "contact": "Resnick Njeke",
+    "email": "marinefordmanagement@gmail.com",
+    "phone": "06 16 62 84 86",
+    "url": "",
+    "url_note": "Lien vers le futur site de l'agence. Laisser vide tant que le site n'existe pas : le nom s'affiche alors sans lien."
+  },
+  "stats": {
+    "as_of": "2026-12-02",
+    "items": [
+      {
+        "id": "ig-followers",
+        "value": "445",
+        "label": "abonnés Instagram",
+        "platform": "Instagram",
+        "as_of": "2026-12-02",
+        "source": "Communiqué par le management"
+      },
+      {
+        "id": "views-total",
+        "value": "51,9 k",
+        "label": "vues cumulées",
+        "platform": "Instagram",
+        "as_of": "2026-12-02",
+        "source": "Communiqué par le management",
+        "note": "Total cumulé, période à préciser. Ce n'est ni une portée unique ni un chiffre mensuel."
+      },
+      {
+        "id": "tt-pinned",
+        "value": "49,1 k",
+        "label": "vues sur une vidéo TikTok épinglée",
+        "platform": "TikTok",
+        "as_of": "2026-10",
+        "source": "Capture du profil TikTok, octobre 2026"
+      },
+      {
+        "id": "tt-followers",
+        "value": "379",
+        "label": "abonnés TikTok",
+        "platform": "TikTok",
+        "as_of": "2026-10",
+        "source": "Capture du profil TikTok, octobre 2026"
+      }
+    ]
+  },
+  "partners": [
+    {
+      "id": "brothers-kitchen",
+      "name": "Brothers Kitchen",
+      "role": "Partenaire officiel · nutrition",
+      "status": "signe",
+      "status_label": "Partenariat signé",
+      "sector": "Nutrition & restauration",
+      "summary": "Restaurant street food du Havre. Brothers Kitchen fournit des plats pour la préparation de Tidiane et s'engage à ses côtés au Havre.",
+      "photos": [
+        "bk_equipe",
+        "bk_salle",
+        "bk_facade",
+        "bk_plat"
+      ]
+    },
+    {
+      "id": "planete-fitness",
+      "name": "Planète Fitness Le Havre",
+      "role": "Partenaire · préparation physique",
+      "status": "partenaire",
+      "status_label": "Partenaire",
+      "sector": "Fitness & performance",
+      "summary": "Salle de sport du Havre, partenaire de la préparation physique de Tidiane. Les modalités du partenariat seront présentées ici une fois publiées.",
+      "logo": "logo_planete_fitness"
+    }
+  ],
+  "event_types": {
+    "gala": {
+      "label": "Gala",
+      "scale": "major"
+    },
+    "competition": {
+      "label": "Compétition",
+      "scale": "major"
+    },
+    "stage": {
+      "label": "Stage",
+      "scale": "major"
+    },
+    "echeance": {
+      "label": "Échéance officielle",
+      "scale": "major"
+    },
+    "objectif": {
+      "label": "Objectif sportif",
+      "scale": "major"
+    },
+    "entrainement": {
+      "label": "Entraînement",
+      "scale": "minor"
+    },
+    "preparation": {
+      "label": "Préparation physique",
+      "scale": "minor"
+    },
+    "interview": {
+      "label": "Interview",
+      "scale": "minor"
+    },
+    "coulisses": {
+      "label": "Coulisses",
+      "scale": "minor"
+    },
+    "collaboration": {
+      "label": "Collaboration",
+      "scale": "minor"
+    },
+    "publication": {
+      "label": "Publication",
+      "scale": "minor"
+    },
+    "personnel": {
+      "label": "Moment personnel",
+      "scale": "minor"
+    }
+  },
+  "statuses": {
+    "termine": "Terminé",
+    "en-cours": "En cours",
+    "a-venir": "À venir",
+    "a-confirmer": "Date à confirmer",
+    "objectif": "Objectif non acquis"
+  },
+  "events": [
+    {
+      "id": "nouveau-cap",
+      "date": "2025-04-21",
+      "date_label": "21 avril 2025",
+      "year": 2025,
+      "type": "collaboration",
+      "status": "termine",
+      "title": "Nouveau cap",
+      "summary": "Une séance aux pattes avec Coach du peuple, publiée sur Instagram.",
+      "body": "Le 21 avril 2025, Tidiane publie une séance aux pattes d'ours avec Coach du peuple. La légende donne le ton de la suite : « Nouveau cap, même feu dans les voiles ».",
+      "photos": [
+        "pattes"
+      ],
+      "videos": [
+        {
+          "label": "Voir le compte de Coach du peuple",
+          "url": "https://www.instagram.com/coach_du_peuple/"
+        }
+      ],
+      "result": null,
+      "partners": [],
+      "episode": 1,
+      "source": "Publication Instagram @tidiboy29 du 21 avril 2025"
+    },
+    {
+      "id": "vice-champion-normandie",
+      "date": "2025",
+      "date_label": "2025",
+      "year": 2025,
+      "type": "competition",
+      "status": "termine",
+      "title": "Vice-champion de Normandie",
+      "summary": "Premier titre régional, en catégorie 60 kg.",
+      "body": "En 2025, Tidiane termine vice-champion de Normandie en catégorie 60 kg. C'est le premier résultat de son parcours en compétition régionale.",
+      "photos": [
+        "garde"
+      ],
+      "videos": [],
+      "result": "Vice-champion de Normandie · 60 kg",
+      "partners": [],
+      "episode": 2,
+      "source": "Communiqué par le management, justificatif officiel à joindre"
+    },
+    {
+      "id": "process",
+      "date": "2026-03-12",
+      "date_label": "12 mars 2026",
+      "year": 2026,
+      "type": "publication",
+      "status": "termine",
+      "title": "PROCESS",
+      "summary": "Le mot qui résume sa démarche, posté sous les couleurs du ROAD.",
+      "body": "Le 12 mars 2026, Tidiane publie un carrousel en débardeur du ROAD, avec une seule légende : PROCESS. Le mot revient depuis sur ses publications.",
+      "photos": [
+        "road_duo"
+      ],
+      "videos": [
+        {
+          "label": "Voir sur Instagram",
+          "url": "https://www.instagram.com/tidiboy29/"
+        }
+      ],
+      "result": null,
+      "partners": [],
+      "episode": 3,
+      "source": "Publication Instagram @tidiboy29 du 12 mars"
+    },
+    {
+      "id": "au-sac",
+      "date": "2026-06-11",
+      "date_label": "11 juin 2026",
+      "year": 2026,
+      "type": "entrainement",
+      "status": "termine",
+      "title": "Au sac",
+      "summary": "Une séance de frappe, en noir et blanc.",
+      "body": "Une séance au sac de frappe, photographiée le 11 juin 2026. Le travail du quotidien, celui qu'on ne voit pas les soirs de gala.",
+      "photos": [
+        "sac_nb"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [],
+      "episode": 4,
+      "source": "Photo datée du 11 juin 2026"
+    },
+    {
+      "id": "im-him",
+      "date": "2026-09-02",
+      "date_label": "2 septembre 2026",
+      "year": 2026,
+      "type": "preparation",
+      "status": "termine",
+      "title": "I'M HIM",
+      "summary": "Préparation physique au kettlebell, en collaboration avec un vidéaste.",
+      "body": "Le 2 septembre 2026, Tidiane publie une séance de préparation physique au kettlebell, réalisée avec le vidéaste g4b1_visuals.",
+      "photos": [
+        "kettlebell"
+      ],
+      "videos": [
+        {
+          "label": "Voir sur Instagram",
+          "url": "https://www.instagram.com/tidiboy29/"
+        }
+      ],
+      "result": null,
+      "partners": [],
+      "episode": 5,
+      "source": "Publication Instagram @tidiboy29 du 2 septembre"
+    },
+    {
+      "id": "sur-le-ring",
+      "date": "2026-09-12",
+      "date_label": "12 septembre 2026",
+      "year": 2026,
+      "type": "coulisses",
+      "status": "termine",
+      "title": "Sur le ring",
+      "summary": "Un échange sur le ring, sous les téléphones de la salle.",
+      "body": "Le 12 septembre 2026, un échange sur le ring, avec la salle autour et les téléphones levés.",
+      "photos": [
+        "ring_public"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [],
+      "episode": 6,
+      "source": "Photo datée du 12 septembre 2026"
+    },
+    {
+      "id": "saison-2026-2027",
+      "date": "2026-09",
+      "date_label": "Saison 2026–2027",
+      "year": 2026,
+      "type": "objectif",
+      "status": "en-cours",
+      "title": "Consolidation régionale",
+      "summary": "La saison en cours : confirmer le niveau en Normandie.",
+      "body": "Première étape de la feuille de route : confirmer le niveau régional après le titre de vice-champion de Normandie, avant de viser le niveau national.",
+      "photos": [
+        "sac_couleur"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [
+        "brothers-kitchen",
+        "planete-fitness"
+      ],
+      "episode": null,
+      "source": "Feuille de route du management"
+    },
+    {
+      "id": "brothers-kitchen",
+      "date": "2026-11-06",
+      "date_label": "6 novembre 2026",
+      "year": 2026,
+      "type": "collaboration",
+      "status": "termine",
+      "title": "Brothers Kitchen rejoint l'aventure",
+      "summary": "Premier partenariat signé : un soutien nutritionnel au quotidien.",
+      "body": "Brothers Kitchen, restaurant street food du Havre, devient le premier partenaire signé de Tidiane. Le restaurant fournit des plats pour sa préparation. Les photos ont été prises au restaurant le 6 novembre 2026.",
+      "photos": [
+        "bk_equipe",
+        "bk_plat",
+        "bk_salle",
+        "bk_facade"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [
+        "brothers-kitchen"
+      ],
+      "episode": 7,
+      "source": "Partenariat signé, photos du 6 novembre 2026"
+    },
+    {
+      "id": "gala-19-decembre",
+      "date": "2026-12-19",
+      "date_label": "19 décembre 2026",
+      "year": 2026,
+      "type": "gala",
+      "status": "a-venir",
+      "title": "Gala du 19 décembre",
+      "summary": "Prochain rendez-vous sur le ring.",
+      "body": "Tidiane est attendu sur le gala du 19 décembre 2026. Le lieu et l'adversaire seront annoncés ici dès qu'ils sont confirmés.",
+      "photos": [
+        "profil_dore"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [
+        "brothers-kitchen",
+        "planete-fitness"
+      ],
+      "episode": null,
+      "source": "Communiqué par le management"
+    },
+    {
+      "id": "cfa-2027",
+      "date": "2027-01-16",
+      "date_label": "16–30 janvier 2027",
+      "year": 2027,
+      "type": "echeance",
+      "status": "a-confirmer",
+      "title": "Championnats de France amateurs seniors",
+      "summary": "Échéance nationale officielle. Participation de Tidiane non confirmée.",
+      "body": "Les Championnats de France amateurs seniors se tiennent du 16 au 30 janvier 2027 (Maisnil-lès-Ruitz, Saint-Avold, Saint-Quentin). La participation de Tidiane dépend de la sélection régionale : elle n'est pas confirmée.",
+      "photos": [],
+      "videos": [
+        {
+          "label": "Calendrier officiel FFBoxe",
+          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/"
+        }
+      ],
+      "result": null,
+      "partners": [],
+      "episode": null,
+      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)"
+    },
+    {
+      "id": "coupe-normandie-2027",
+      "date": "2027-02",
+      "date_label": "Février 2027",
+      "year": 2027,
+      "type": "competition",
+      "status": "a-confirmer",
+      "title": "Coupe de Normandie",
+      "summary": "Compétition régionale prévue en février 2027, date exacte à confirmer.",
+      "body": "La Coupe de Normandie est prévue en février 2027. La date et le lieu exacts seront publiés dès leur confirmation.",
+      "photos": [],
+      "videos": [],
+      "result": null,
+      "partners": [],
+      "episode": null,
+      "source": "Communiqué par le management"
+    },
+    {
+      "id": "coupe-de-france-2027",
+      "date": "2027-06-04",
+      "date_label": "4–6 juin 2027",
+      "year": 2027,
+      "type": "echeance",
+      "status": "a-confirmer",
+      "title": "Coupe de France seniors",
+      "summary": "Échéance nationale officielle. Participation non confirmée.",
+      "body": "La Coupe de France seniors est programmée du 4 au 6 juin 2027, lieu à confirmer. La participation de Tidiane n'est pas confirmée.",
+      "photos": [],
+      "videos": [
+        {
+          "label": "Calendrier officiel FFBoxe",
+          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/"
+        }
+      ],
+      "result": null,
+      "partners": [],
+      "episode": null,
+      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)"
+    },
+    {
+      "id": "la28",
+      "date": "2028-07-14",
+      "date_label": "14–30 juillet 2028",
+      "year": 2028,
+      "type": "objectif",
+      "status": "objectif",
+      "title": "Los Angeles 2028",
+      "summary": "L'objectif du parcours. Pas une qualification acquise.",
+      "body": "Les Jeux olympiques de Los Angeles se tiennent du 14 au 30 juillet 2028. C'est l'objectif sportif du projet. Y participer passe par les étapes nationales et internationales et par le processus de qualification de l'instance compétente : rien n'est acquis.",
+      "photos": [
+        "portrait_nb"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [],
+      "episode": null,
+      "source": "Dates officielles : CIO, olympics.com"
+    }
+  ]
+}

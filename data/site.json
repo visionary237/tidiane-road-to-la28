@@ -1,8 +1,8 @@
 {
   "meta": {
-    "schema": "road-to-la28/1",
+    "schema": "road-to-la28/2",
     "updated": "2026-12-02",
-    "note": "Source de données publique du site. Uniquement des informations vérifiées ou communiquées par le management, jamais de données sportives confidentielles. Peut être remplacée par l'endpoint public de Marine Ford OS (voir assets/config.js)."
+    "note": "Source de données publique du site, au format de l'expédition (worlds, events, missions). Uniquement des informations vérifiées ou communiquées par le management. Peut être remplacée par l'API publique Marine Ford OS via assets/mfos-adapter.js."
   },
   "profile": {
     "name": "Tidiane Diop",
@@ -34,9 +34,10 @@
     "name": "Marine Ford — Talent Hunter",
     "contact": "Resnick Njeke",
     "email": "marinefordmanagement@gmail.com",
-    "phone": "06 16 62 84 86",
+    "phone": "07 64 46 94 42",
     "url": "",
-    "url_note": "Lien vers le futur site de l'agence. Laisser vide tant que le site n'existe pas : le nom s'affiche alors sans lien."
+    "url_note": "Lien vers le futur site de l'agence. Laisser vide tant que le site n'existe pas : le nom s'affiche alors sans lien.",
+    "signature": "Discover. Develop. Conquer."
   },
   "stats": {
     "as_of": "2026-12-02",
@@ -149,7 +150,7 @@
       "scale": "minor"
     },
     "personnel": {
-      "label": "Moment personnel",
+      "label": "Moment fondateur",
       "scale": "minor"
     }
   },
@@ -162,6 +163,29 @@
   },
   "events": [
     {
+      "id": "depart-dakar",
+      "date": "",
+      "date_label": "Avant 2025",
+      "year": null,
+      "type": "personnel",
+      "status": "termine",
+      "title": "Cap au nord",
+      "summary": "De Dakar au Havre : le port d'attache de l'expédition.",
+      "body": "Tidiane quitte Dakar et met le cap sur la Normandie. Au Havre, son cousin Saliou lui ouvre sa porte. Le port d'attache est trouvé, l'expédition peut commencer.",
+      "photos": [
+        "profil_dore"
+      ],
+      "videos": [],
+      "result": null,
+      "partners": [],
+      "episode": null,
+      "source": "Récit communiqué par le management",
+      "world": "origins",
+      "marker": "checkpoint",
+      "message": null,
+      "missions": []
+    },
+    {
       "id": "nouveau-cap",
       "date": "2025-04-21",
       "date_label": "21 avril 2025",
@@ -169,21 +193,26 @@
       "type": "collaboration",
       "status": "termine",
       "title": "Nouveau cap",
-      "summary": "Une séance aux pattes avec Coach du peuple, publiée sur Instagram.",
-      "body": "Le 21 avril 2025, Tidiane publie une séance aux pattes d'ours avec Coach du peuple. La légende donne le ton de la suite : « Nouveau cap, même feu dans les voiles ».",
+      "summary": "Premiers rounds aux pattes avec Coach du peuple. Le feu est déjà là.",
+      "body": "21 avril 2025. Face à Coach du peuple, Tidiane enchaîne aux pattes d'ours. Sa légende sonne comme un ordre de route : « Nouveau cap, même feu dans les voiles. »",
       "photos": [
         "pattes"
       ],
       "videos": [
         {
           "label": "Voir le compte de Coach du peuple",
-          "url": "https://www.instagram.com/coach_du_peuple/"
+          "url": "https://www.instagram.com/coach_du_peuple/",
+          "kind": "link"
         }
       ],
       "result": null,
       "partners": [],
       "episode": 1,
-      "source": "Publication Instagram @tidiboy29 du 21 avril 2025"
+      "source": "Publication Instagram @tidiboy29 du 21 avril 2025",
+      "world": "foundations",
+      "marker": "checkpoint",
+      "message": null,
+      "missions": []
     },
     {
       "id": "vice-champion-normandie",
@@ -193,8 +222,8 @@
       "type": "competition",
       "status": "termine",
       "title": "Vice-champion de Normandie",
-      "summary": "Premier titre régional, en catégorie 60 kg.",
-      "body": "En 2025, Tidiane termine vice-champion de Normandie en catégorie 60 kg. C'est le premier résultat de son parcours en compétition régionale.",
+      "summary": "Premier laurier inscrit au Legacy, en 60 kg.",
+      "body": "2025. Tidiane décroche le titre de vice-champion de Normandie en catégorie 60 kg. Un premier laurier sur la carte, et la preuve que la route mène quelque part.",
       "photos": [
         "garde"
       ],
@@ -202,7 +231,11 @@
       "result": "Vice-champion de Normandie · 60 kg",
       "partners": [],
       "episode": 2,
-      "source": "Communiqué par le management, justificatif officiel à joindre"
+      "source": "Communiqué par le management, justificatif officiel à joindre",
+      "world": "foundations",
+      "marker": "victory",
+      "message": null,
+      "missions": []
     },
     {
       "id": "process",
@@ -212,21 +245,26 @@
       "type": "publication",
       "status": "termine",
       "title": "PROCESS",
-      "summary": "Le mot qui résume sa démarche, posté sous les couleurs du ROAD.",
-      "body": "Le 12 mars 2026, Tidiane publie un carrousel en débardeur du ROAD, avec une seule légende : PROCESS. Le mot revient depuis sur ses publications.",
+      "summary": "Un mot, une méthode. Sous les couleurs violettes du ROAD.",
+      "body": "12 mars 2026. Débardeur du ROAD sur les épaules, Tidiane publie un carrousel avec une seule légende : PROCESS. Pas de promesse, une méthode. Le mot revient depuis sur ses publications.",
       "photos": [
         "road_duo"
       ],
       "videos": [
         {
           "label": "Voir sur Instagram",
-          "url": "https://www.instagram.com/tidiboy29/"
+          "url": "https://www.instagram.com/tidiboy29/",
+          "kind": "link"
         }
       ],
       "result": null,
       "partners": [],
       "episode": 3,
-      "source": "Publication Instagram @tidiboy29 du 12 mars"
+      "source": "Publication Instagram @tidiboy29 du 12 mars",
+      "world": "preparation",
+      "marker": "log",
+      "message": null,
+      "missions": []
     },
     {
       "id": "au-sac",
@@ -236,8 +274,8 @@
       "type": "entrainement",
       "status": "termine",
       "title": "Au sac",
-      "summary": "Une séance de frappe, en noir et blanc.",
-      "body": "Une séance au sac de frappe, photographiée le 11 juin 2026. Le travail du quotidien, celui qu'on ne voit pas les soirs de gala.",
+      "summary": "Le travail qu'on ne voit pas les soirs de gala.",
+      "body": "11 juin 2026. Gants serrés, frappe après frappe. Le genre de séance qui ne fait jamais les gros titres et qui construit tout le reste.",
       "photos": [
         "sac_nb"
       ],
@@ -245,7 +283,11 @@
       "result": null,
       "partners": [],
       "episode": 4,
-      "source": "Photo datée du 11 juin 2026"
+      "source": "Photo datée du 11 juin 2026",
+      "world": "preparation",
+      "marker": "log",
+      "message": null,
+      "missions": []
     },
     {
       "id": "im-him",
@@ -255,21 +297,26 @@
       "type": "preparation",
       "status": "termine",
       "title": "I'M HIM",
-      "summary": "Préparation physique au kettlebell, en collaboration avec un vidéaste.",
-      "body": "Le 2 septembre 2026, Tidiane publie une séance de préparation physique au kettlebell, réalisée avec le vidéaste g4b1_visuals.",
+      "summary": "Kettlebell sur l'épaule, confiance en bandoulière.",
+      "body": "2 septembre 2026. Kettlebell calée sur l'épaule, regard levé : Tidiane forge sa préparation physique sous l'objectif du vidéaste g4b1_visuals. La légende ne laisse aucune place au doute : I'M HIM.",
       "photos": [
         "kettlebell"
       ],
       "videos": [
         {
           "label": "Voir sur Instagram",
-          "url": "https://www.instagram.com/tidiboy29/"
+          "url": "https://www.instagram.com/tidiboy29/",
+          "kind": "link"
         }
       ],
       "result": null,
       "partners": [],
       "episode": 5,
-      "source": "Publication Instagram @tidiboy29 du 2 septembre"
+      "source": "Publication Instagram @tidiboy29 du 2 septembre",
+      "world": "preparation",
+      "marker": "log",
+      "message": null,
+      "missions": []
     },
     {
       "id": "sur-le-ring",
@@ -279,8 +326,8 @@
       "type": "coulisses",
       "status": "termine",
       "title": "Sur le ring",
-      "summary": "Un échange sur le ring, sous les téléphones de la salle.",
-      "body": "Le 12 septembre 2026, un échange sur le ring, avec la salle autour et les téléphones levés.",
+      "summary": "Téléphones levés, échange engagé.",
+      "body": "12 septembre 2026. Un échange sur le ring, la salle tout autour et les téléphones levés. La boxe se joue aussi devant ceux qui regardent.",
       "photos": [
         "ring_public"
       ],
@@ -288,7 +335,11 @@
       "result": null,
       "partners": [],
       "episode": 6,
-      "source": "Photo datée du 12 septembre 2026"
+      "source": "Photo datée du 12 septembre 2026",
+      "world": "preparation",
+      "marker": "log",
+      "message": null,
+      "missions": []
     },
     {
       "id": "saison-2026-2027",
@@ -298,8 +349,8 @@
       "type": "objectif",
       "status": "en-cours",
       "title": "Consolidation régionale",
-      "summary": "La saison en cours : confirmer le niveau en Normandie.",
-      "body": "Première étape de la feuille de route : confirmer le niveau régional après le titre de vice-champion de Normandie, avant de viser le niveau national.",
+      "summary": "Territoire en cours d'exploration. Tidiane est ici.",
+      "body": "Saison 2026–2027. Après le laurier de vice-champion, l'objectif est clair : s'imposer au niveau régional avant d'attaquer le national. C'est le territoire que Tidiane explore aujourd'hui.",
       "photos": [
         "sac_couleur"
       ],
@@ -310,7 +361,11 @@
         "planete-fitness"
       ],
       "episode": null,
-      "source": "Feuille de route du management"
+      "source": "Feuille de route du management",
+      "world": "preparation",
+      "marker": "territory",
+      "message": null,
+      "missions": []
     },
     {
       "id": "brothers-kitchen",
@@ -319,9 +374,9 @@
       "year": 2026,
       "type": "collaboration",
       "status": "termine",
-      "title": "Brothers Kitchen rejoint l'aventure",
-      "summary": "Premier partenariat signé : un soutien nutritionnel au quotidien.",
-      "body": "Brothers Kitchen, restaurant street food du Havre, devient le premier partenaire signé de Tidiane. Le restaurant fournit des plats pour sa préparation. Les photos ont été prises au restaurant le 6 novembre 2026.",
+      "title": "Un allié à table",
+      "summary": "Brothers Kitchen rejoint l'équipage : premier partenariat signé.",
+      "body": "Photo du 6 novembre 2026 : poings levés au milieu de l'équipe de Brothers Kitchen. Le restaurant street food du Havre devient le premier allié signé de l'expédition et prend en main un pilier de la préparation : l'assiette.",
       "photos": [
         "bk_equipe",
         "bk_plat",
@@ -334,7 +389,11 @@
         "brothers-kitchen"
       ],
       "episode": 7,
-      "source": "Partenariat signé, photos du 6 novembre 2026"
+      "source": "Partenariat signé, photos du 6 novembre 2026",
+      "world": "preparation",
+      "marker": "checkpoint",
+      "message": null,
+      "missions": []
     },
     {
       "id": "gala-19-decembre",
@@ -344,8 +403,8 @@
       "type": "gala",
       "status": "a-venir",
       "title": "Gala du 19 décembre",
-      "summary": "Prochain rendez-vous sur le ring.",
-      "body": "Tidiane est attendu sur le gala du 19 décembre 2026. Le lieu et l'adversaire seront annoncés ici dès qu'ils sont confirmés.",
+      "summary": "Prochain combat. Prochain chapitre.",
+      "body": "19 décembre 2026. Tidiane remonte sur le ring pour un gala. Lieu et adversaire seront révélés ici dès leur confirmation. Le reste s'écrira sur le ring.",
       "photos": [
         "profil_dore"
       ],
@@ -356,7 +415,11 @@
         "planete-fitness"
       ],
       "episode": null,
-      "source": "Communiqué par le management"
+      "source": "Communiqué par le management",
+      "world": "trials",
+      "marker": "boss",
+      "message": null,
+      "missions": []
     },
     {
       "id": "cfa-2027",
@@ -365,20 +428,25 @@
       "year": 2027,
       "type": "echeance",
       "status": "a-confirmer",
-      "title": "Championnats de France amateurs seniors",
-      "summary": "Échéance nationale officielle. Participation de Tidiane non confirmée.",
-      "body": "Les Championnats de France amateurs seniors se tiennent du 16 au 30 janvier 2027 (Maisnil-lès-Ruitz, Saint-Avold, Saint-Quentin). La participation de Tidiane dépend de la sélection régionale : elle n'est pas confirmée.",
+      "title": "Championnats de France",
+      "summary": "La porte du niveau national. Participation non confirmée.",
+      "body": "16 au 30 janvier 2027. Les Championnats de France amateurs seniors se disputent entre Maisnil-lès-Ruitz, Saint-Avold et Saint-Quentin. La présence de Tidiane dépend de la sélection régionale : elle n'est pas confirmée.",
       "photos": [],
       "videos": [
         {
           "label": "Calendrier officiel FFBoxe",
-          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/"
+          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/",
+          "kind": "link"
         }
       ],
       "result": null,
       "partners": [],
       "episode": null,
-      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)"
+      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)",
+      "world": "trials",
+      "marker": "boss",
+      "message": null,
+      "missions": []
     },
     {
       "id": "coupe-normandie-2027",
@@ -388,14 +456,18 @@
       "type": "competition",
       "status": "a-confirmer",
       "title": "Coupe de Normandie",
-      "summary": "Compétition régionale prévue en février 2027, date exacte à confirmer.",
-      "body": "La Coupe de Normandie est prévue en février 2027. La date et le lieu exacts seront publiés dès leur confirmation.",
+      "summary": "Épreuve régionale. La brume se lèvera à l'approche.",
+      "body": "Février 2027. La Coupe de Normandie est inscrite sur la carte. Date et lieu exacts à confirmer.",
       "photos": [],
       "videos": [],
       "result": null,
       "partners": [],
       "episode": null,
-      "source": "Communiqué par le management"
+      "source": "Communiqué par le management",
+      "world": "trials",
+      "marker": "boss",
+      "message": null,
+      "missions": []
     },
     {
       "id": "coupe-de-france-2027",
@@ -405,19 +477,24 @@
       "type": "echeance",
       "status": "a-confirmer",
       "title": "Coupe de France seniors",
-      "summary": "Échéance nationale officielle. Participation non confirmée.",
-      "body": "La Coupe de France seniors est programmée du 4 au 6 juin 2027, lieu à confirmer. La participation de Tidiane n'est pas confirmée.",
+      "summary": "Échéance nationale. Participation non confirmée.",
+      "body": "4 au 6 juin 2027. La Coupe de France seniors est au calendrier fédéral, lieu à confirmer. La participation de Tidiane n'est pas confirmée.",
       "photos": [],
       "videos": [
         {
           "label": "Calendrier officiel FFBoxe",
-          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/"
+          "url": "https://www.ffboxe.com/actualites/calendrier-des-competitions-nationales/",
+          "kind": "link"
         }
       ],
       "result": null,
       "partners": [],
       "episode": null,
-      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)"
+      "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)",
+      "world": "ascension",
+      "marker": "boss",
+      "message": null,
+      "missions": []
     },
     {
       "id": "la28",
@@ -427,8 +504,8 @@
       "type": "objectif",
       "status": "objectif",
       "title": "Los Angeles 2028",
-      "summary": "L'objectif du parcours. Pas une qualification acquise.",
-      "body": "Les Jeux olympiques de Los Angeles se tiennent du 14 au 30 juillet 2028. C'est l'objectif sportif du projet. Y participer passe par les étapes nationales et internationales et par le processus de qualification de l'instance compétente : rien n'est acquis.",
+      "summary": "Le trésor. L'étoile polaire. Rien n'est acquis.",
+      "body": "14 au 30 juillet 2028. Los Angeles accueille les Jeux olympiques. C'est l'étoile polaire de l'expédition, pas une place réservée : y arriver passe par les championnats nationaux, les tournois internationaux et le processus de qualification de l'instance compétente.",
       "photos": [
         "portrait_nb"
       ],
@@ -436,7 +513,151 @@
       "result": null,
       "partners": [],
       "episode": null,
-      "source": "Dates officielles : CIO, olympics.com"
+      "source": "Dates officielles : CIO, olympics.com",
+      "world": "conquest",
+      "marker": "treasure",
+      "message": null,
+      "missions": []
+    }
+  ],
+  "north_star": {
+    "destination": "Los Angeles 2028",
+    "horizon": "2028-07-14",
+    "horizon_label": "14 juillet 2028",
+    "statement": "Le trésor de l'expédition. Une étoile polaire, pas une place réservée.",
+    "motivation": null,
+    "engagements": [],
+    "message": null,
+    "steps": [
+      {
+        "name": "Régional",
+        "status": "en-cours"
+      },
+      {
+        "name": "National",
+        "status": "a-venir"
+      },
+      {
+        "name": "International",
+        "status": "a-venir"
+      },
+      {
+        "name": "Qualification",
+        "status": "objectif"
+      }
+    ]
+  },
+  "missions": [],
+  "missions_note": "Les missions sont définies ou approuvées par Tidiane. Aucune n'est publiée à ce jour.",
+  "markers": {
+    "treasure": {
+      "label": "Treasure",
+      "fr": "Le trésor",
+      "size": 46
+    },
+    "boss": {
+      "label": "Boss Battle",
+      "fr": "Grande compétition",
+      "size": 34
+    },
+    "victory": {
+      "label": "Victory",
+      "fr": "Accomplissement vérifié",
+      "size": 34
+    },
+    "territory": {
+      "label": "Territory",
+      "fr": "Territoire en cours",
+      "size": 28
+    },
+    "checkpoint": {
+      "label": "Checkpoint",
+      "fr": "Moment déterminant",
+      "size": 22
+    },
+    "log": {
+      "label": "Log",
+      "fr": "Épisode du quotidien",
+      "size": 13
+    }
+  },
+  "worlds": [
+    {
+      "id": "origins",
+      "no": "00",
+      "name": "The Origins",
+      "fr": "Les origines",
+      "period": "Avant 2025",
+      "coords": "14°41′N · 17°27′W",
+      "place": "Dakar → Le Havre",
+      "visibility": "revealed",
+      "seed": 3
+    },
+    {
+      "id": "foundations",
+      "no": "01",
+      "name": "The Foundations",
+      "fr": "Les fondations",
+      "period": "2025",
+      "coords": "49°29′N · 0°06′E",
+      "place": "Le Havre",
+      "visibility": "revealed",
+      "seed": 7
+    },
+    {
+      "id": "preparation",
+      "no": "02",
+      "name": "The Preparation",
+      "fr": "La préparation",
+      "period": "2026",
+      "coords": "49°29′N · 0°06′E",
+      "place": "Le Havre · Normandie",
+      "visibility": "revealed",
+      "seed": 11
+    },
+    {
+      "id": "trials",
+      "no": "03",
+      "name": "The Trials",
+      "fr": "Les épreuves",
+      "period": "Déc. 2026 – fév. 2027",
+      "coords": "49°N · 0°E",
+      "place": "Normandie",
+      "visibility": "partial",
+      "seed": 17
+    },
+    {
+      "id": "ascension",
+      "no": "04",
+      "name": "The Ascension",
+      "fr": "L'ascension",
+      "period": "Printemps – été 2027",
+      "coords": "46°N · 2°E",
+      "place": "France",
+      "visibility": "partial",
+      "seed": 23
+    },
+    {
+      "id": "conquest",
+      "no": "05",
+      "name": "The Final Conquest",
+      "fr": "La conquête finale",
+      "period": "Juillet 2028",
+      "coords": "34°03′N · 118°14′W",
+      "place": "Los Angeles",
+      "visibility": "partial",
+      "seed": 29
+    },
+    {
+      "id": "beyond",
+      "no": "??",
+      "name": "The World Beyond",
+      "fr": "To be discovered",
+      "period": "Au-delà de 2028",
+      "coords": "—",
+      "place": "Territoire inexploré",
+      "visibility": "fog",
+      "seed": 31
     }
   ]
 }

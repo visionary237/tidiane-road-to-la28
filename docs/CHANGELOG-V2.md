@@ -59,3 +59,22 @@ Branche : `feat/road-to-la28-v2`. Rien n'est déployé : la production (`main`) 
 | Adresse du site de l'agence Marine Ford (facultatif) | Pied de page, contact |
 | Adresses de réception du CRM MFM et de la newsletter | `assets/config.js` |
 | Liens vers des vidéos précises (aujourd'hui, liens vers les profils) | Épisodes, carte |
+
+## V2.1 — The Journey, carte de l’expédition (2 décembre 2026)
+
+- **Carte narrative** refondue en carte d’expédition : 7 chapitres chronologiques (World 00 The Origins → 05 The Final Conquest, puis The World Beyond dans la brume), îles et courbes de niveau dessinées, rose des vents Marine Ford, coordonnées réelles (Dakar, Le Havre, Los Angeles).
+- **14 points sélectionnables**, y compris les épisodes du quotidien. Six marqueurs de tailles différentes : Log, Checkpoint, Territory (avec l’avatar « Tidiane est ici »), Boss Battle, Victory (laurier), Treasure (LA28).
+- **Ligne narrative animée au scroll** (tracé complet d’emblée si « réduire les animations » est activé).
+- **Fiche épisode** synchronisée avec la carte : date, chapitre, titre, galerie, lecteur ou liens vidéo, mot de Tidiane, récit, résultat vérifié, Allies, source, partage, épisode précédent/suivant (boutons, flèches du clavier, glissement sur mobile), plein écran pour les grands rendez-vous.
+- **États vides utiles** : message de Tidiane non publié, vidéo absente, photos à venir. Aucun message, résultat ou événement n’a été inventé.
+- **Ancre stable par épisode** : `road-to-la28.html#<id>` (ex. `#gala-19-decembre`).
+- **Mobile** : carte verticale tactile, fiche plein écran avec « Retour à la carte ».
+- **Save Game** : le visiteur retrouve sa progression de lecture (stockage local, sans transmission) et un bouton « Continue the journey ». Mention ajoutée aux mentions légales.
+- **North Star, Territories, Missions** : nouvelles sections ; les missions restent vides tant que Tidiane ne les a pas approuvées.
+- **Vocabulaire Marine Ford** : The Journey, Captain’s Log, The Vault, Allies, Legacy, The Crew.
+- **Textes réécrits** en ton récit, à partir des seuls faits déjà validés.
+- **Nouvel épisode d’origine** « Cap au nord » (Dakar → Le Havre, accueil par son cousin Saliou), daté « Avant 2025 » faute de date précise.
+- **Téléphone du management** : 07 64 46 94 42 partout, PDF du dossier régénéré (`tools/make_pdf.py`).
+- **Adaptateur Marine Ford OS** : `assets/mfos-adapter.js`, documenté dans `docs/MFOS-ADAPTER.md`.
+
+À fournir pour enrichir la carte : les mots de Tidiane validés par lui, ses missions, les vidéos (fichiers ou liens), la date de son arrivée au Havre.

@@ -1,6 +1,8 @@
 /* Adaptateur Marine Ford OS → site Road to LA28
    Convertit un payload de l'API publique Marine Ford OS (entités Conquest, Territory, Episode,
-   Milestone, Mission, CrewMember, Ally, Achievement) vers le schéma du site (data/site.json, road-to-la28/2).
+   Milestone, Mission, CrewMember, Ally, Achievement, JournalEntry) vers le schéma du site (data/site.json, road-to-la28/3).
+   JournalEntry = une page du journal de bord que Tidiane écrit lui-même dans l'app : elle s'ajoute au voyage
+   (nouvelle étape) ou complète une étape existante (step_id).
 
    Règles appliquées, quel que soit le contenu reçu :
    - seuls les éléments marqués publics (visibility === "public") sont repris ;
@@ -24,7 +26,8 @@
   function arr(x) { return Array.isArray(x) ? x : []; }
   function yearOf(d) { var m = /^(\d{4})/.exec(d || ""); return m ? Number(m[1]) : null; }
 
-  function isPayload(p) { return !!(p && (p.episodes || p.conquest || p.territories)); }
+  function isPayload(p) { return !!(p && (p.episodes || p.conquest || p.territories || p.journal_entries)); }
+  function photoRef(m) { return m.site_key || m.url || null; }
 
   function toSite(p, base) {
     base = base || {};
@@ -43,7 +46,7 @@
         type: TYPE_BY_KIND[e.kind] || "collaboration", status: STATUS[e.status] || "a-confirmer",
         world: e.territory_id || (worlds[0] && worlds[0].id), marker: e.importance === "major" ? "boss" : (MARKER_BY_KIND[e.kind] || "log"),
         title: e.title, summary: e.teaser || "", body: e.story || "",
-        photos: arr(e.media).filter(function (m) { return pub(m) && m.type === "photo" && m.site_key; }).map(function (m) { return m.site_key; }),
+        photos: arr(e.media).filter(function (m) { return pub(m) && m.type === "photo" && photoRef(m); }).map(photoRef),
         videos: arr(e.media).filter(function (m) { return pub(m) && m.type === "video" && m.url; }).map(function (m) {
           return { label: m.label || "Vidéo", url: m.url, kind: m.hosted ? "file" : "link" };
         }),
@@ -52,14 +55,42 @@
         source: e.source || "Marine Ford OS"
       };
     }).filter(function (e) { return e.id && e.title; });
+    events.forEach(function (e) { e.cover = e.photos[0] || null; e.place = e.place || ""; });
+
+    // Journal de bord écrit par Tidiane dans l'app : seules les pages publiées ET validées par lui passent.
+    var baseEvents = events.length ? events : arr(base.events).map(function (e) { var c = {}; for (var k in e) c[k] = e[k]; return c; });
+    arr(p.journal_entries).forEach(function (j) {
+      if (!pub(j) || j.status !== "published" || j.validated_by_talent !== true || !j.text) return;
+      var journal = { text: j.text, author: "tidiane", status: "valide", origin: "app", updated_at: j.updated_at || null };
+      var target = j.step_id && baseEvents.filter(function (e) { return e.id === j.step_id; })[0];
+      if (target) { target.journal = journal; return; }
+      var photos = arr(j.photos).filter(pub).map(photoRef).filter(Boolean);
+      var entry = ({
+        id: j.slug || j.id, date: j.date || "", date_label: j.date_label || j.date || "", year: yearOf(j.date),
+        type: TYPE_BY_KIND[j.kind] || "entrainement", status: STATUS[j.step_status] || "termine",
+        world: j.chapter_id || (worlds[0] && worlds[0].id) || (arr(base.worlds)[0] || {}).id, marker: j.importance === "major" ? "boss" : "log",
+        title: j.title, place: j.place || "", summary: "", body: j.facts || "", journal: journal,
+        photos: photos, cover: photos[0] || null, cover_is_illustration: false,
+        videos: arr(j.videos).filter(function (v) { return pub(v) && v.url; }).map(function (v) { return { label: v.label || "Vidéo", url: v.url, kind: v.hosted ? "file" : "link" }; }),
+        result: achievements[j.id] || null, partners: arr(j.ally_ids), episode: null, source: "Journal de bord de Tidiane (app Marine Ford OS)"
+      });
+      // rangée après la dernière étape datée du même chapitre qui la précède
+      var at = -1;
+      baseEvents.forEach(function (e, k) {
+        if (e.world === entry.world && (!entry.date || !e.date || String(e.date).slice(0, 10) <= String(entry.date).slice(0, 10))) at = k;
+      });
+      if (at < 0) baseEvents.forEach(function (e, k) { if (e.world === entry.world) at = at < 0 ? k - 1 : at; });
+      baseEvents.splice(at + 1, 0, entry);
+    });
+    events = baseEvents;
 
     var c = p.conquest || {};
     var out = {};
     for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
     if (worlds.length) out.worlds = worlds;
     out.events = events;
-    out.partners = arr(p.allies).filter(pub).map(function (a) { return { id: a.id, name: a.name, status: a.status || "partenaire" }; });
-    out.missions = arr(p.missions).filter(function (m) { return pub(m) && (m.defined_by === "talent" || m.approved_by_talent === true); })
+    if (p.allies) out.partners = arr(p.allies).filter(pub).map(function (a) { return { id: a.id, name: a.name, status: a.status || "partenaire" }; });
+    if (p.missions) out.missions = arr(p.missions).filter(function (m) { return pub(m) && (m.defined_by === "talent" || m.approved_by_talent === true); })
       .map(function (m) { return { id: m.id, title: m.title, status: m.status || "" }; });
     if (c.destination) {
       out.north_star = {
@@ -68,7 +99,7 @@
         steps: (base.north_star || {}).steps || []
       };
     }
-    out.crew = arr(p.crew).filter(pub).map(function (m) { return { name: m.public_name, role: m.role }; });
+    if (p.crew) out.crew = arr(p.crew).filter(pub).map(function (m) { return { name: m.public_name, role: m.role }; });
     return out;
   }
 

@@ -78,3 +78,19 @@ Branche : `feat/road-to-la28-v2`. Rien n'est déployé : la production (`main`) 
 - **Adaptateur Marine Ford OS** : `assets/mfos-adapter.js`, documenté dans `docs/MFOS-ADAPTER.md`.
 
 À fournir pour enrichir la carte : les mots de Tidiane validés par lui, ses missions, les vidéos (fichiers ou liens), la date de son arrivée au Havre.
+
+## V2.2 — Le voyage, journal de bord en 3D (3 décembre 2026)
+
+Refonte complète de la page Road to LA28 après retour de Marine : l’expérience V2.1 était jugée peu claire, trop « scolaire » et trop « back-office ».
+
+- **Un monde 3D à explorer** (Three.js auto-hébergé, `assets/vendor/`) : un archipel en relief de Dakar à Los Angeles, une île par chapitre, des balises lumineuses par étape, la route parcourue en trait plein et la route à venir en pointillés, la brume sur ce qui n’est pas encore écrit. On fait glisser pour tourner, on pince ou on utilise la molette pour zoomer, on touche une balise pour l’ouvrir.
+- **Une seule action évidente** : « Commencer le voyage », puis « Étape suivante ». La caméra vole d’étape en étape.
+- **Le journal de bord à la première personne** : chaque étape est racontée par Tidiane. Ces 14 textes sont des brouillons du management, à faire relire et valider par Tidiane avant la mise en ligne (`journal.status = "a-valider"`).
+- **Français simple** : chapitres « Les origines », « Les premiers rounds », « La préparation », « Les épreuves », « Los Angeles 2028 », « Et après… ». Plus de « Boss Battle », « Territory », « Save game » ni de légende à déchiffrer. Le menu revient à « Le voyage », « Journal de bord », « Médias », « Partenaires ».
+- **« Rejoignez ma conquête ! »** en intro, en dernière étape et en appel final.
+- **Fiche complète** (« Lire l’épisode ») : photos, texte de Tidiane, ce qui s’est passé, résultat officiel, vidéos, partenaires, partage, étape précédente/suivante.
+- **Mobile** : monde 3D plein écran, carte d’étape en bas, glisser pour changer d’étape.
+- **Sans WebGL** : la même navigation par étapes fonctionne en 2D.
+- **Retour du visiteur** : « Reprendre mon voyage » ou « Recommencer depuis Dakar ».
+- **Liste « Toutes les étapes »** sous le voyage, pour le référencement et la lecture rapide.
+- **App Marine Ford OS** : contrat `journal_entries[]` documenté dans `docs/MFOS-ADAPTER.md`, exemple `docs/mfos-journal-exemple.json`, test `node tests/test_adapter.mjs`. Une page publiée et validée par Tidiane dans l’app remplace le brouillon de l’étape, ou crée une nouvelle étape.

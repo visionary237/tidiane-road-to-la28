@@ -1,8 +1,9 @@
 {
   "meta": {
-    "schema": "road-to-la28/2",
+    "schema": "road-to-la28/3",
     "updated": "2026-12-02",
-    "note": "Source de données publique du site, au format de l'expédition (worlds, events, missions). Uniquement des informations vérifiées ou communiquées par le management. Peut être remplacée par l'API publique Marine Ford OS via assets/mfos-adapter.js."
+    "note": "Source de données publique du site, au format de l'expédition (worlds, events, missions). Uniquement des informations vérifiées ou communiquées par le management. Peut être remplacée par l'API publique Marine Ford OS via assets/mfos-adapter.js.",
+    "journal_note": "Les textes « journal » sont écrits à la première personne au nom de Tidiane. Statut « a-valider » : rédigé par le management, à relire et valider par Tidiane avant la mise en ligne. Statut « valide » : validé ou écrit par lui (depuis l'app Marine Ford OS)."
   },
   "profile": {
     "name": "Tidiane Diop",
@@ -182,8 +183,15 @@
       "source": "Récit communiqué par le management",
       "world": "origins",
       "marker": "checkpoint",
-      "message": null,
-      "missions": []
+      "place": "Dakar → Le Havre",
+      "journal": {
+        "text": "J'ai quitté Dakar avec une idée fixe : boxer. Au Havre, mon cousin Saliou m'a ouvert sa porte. Tout a commencé là, dans une ville que je ne connaissais pas encore.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "profil_dore",
+      "cover_is_illustration": false
     },
     {
       "id": "nouveau-cap",
@@ -211,8 +219,15 @@
       "source": "Publication Instagram @tidiboy29 du 21 avril 2025",
       "world": "foundations",
       "marker": "checkpoint",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Avril 2025. Coach du peuple tient les pattes, moi j'enchaîne les combinaisons. Ce jour-là j'ai écrit « Nouveau cap, même feu dans les voiles ». Je le pense toujours.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "pattes",
+      "cover_is_illustration": false
     },
     {
       "id": "vice-champion-normandie",
@@ -234,8 +249,15 @@
       "source": "Communiqué par le management, justificatif officiel à joindre",
       "world": "foundations",
       "marker": "victory",
-      "message": null,
-      "missions": []
+      "place": "Normandie",
+      "journal": {
+        "text": "Vice-champion de Normandie en 60 kg. Une médaille d'argent, c'est une fierté et une promesse à moi-même : la prochaine fois, je vais chercher l'or.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "garde",
+      "cover_is_illustration": false
     },
     {
       "id": "process",
@@ -263,8 +285,15 @@
       "source": "Publication Instagram @tidiboy29 du 12 mars",
       "world": "preparation",
       "marker": "log",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Un seul mot sous ma photo : PROCESS. Je ne promets pas de résultats, je promets le travail. Le reste suivra.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "road_duo",
+      "cover_is_illustration": false
     },
     {
       "id": "au-sac",
@@ -286,8 +315,15 @@
       "source": "Photo datée du 11 juin 2026",
       "world": "preparation",
       "marker": "log",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Personne ne filme ces soirs-là. Le sac, la sueur, les rounds qui se répètent. C'est là que se gagnent les combats, bien avant de monter sur le ring.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "sac_nb",
+      "cover_is_illustration": false
     },
     {
       "id": "im-him",
@@ -315,8 +351,15 @@
       "source": "Publication Instagram @tidiboy29 du 2 septembre",
       "world": "preparation",
       "marker": "log",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Kettlebell sur l'épaule, g4b1_visuals derrière la caméra. I'M HIM. Ce n'est pas de l'arrogance, c'est ce que je me répète pour aller plus loin.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "kettlebell",
+      "cover_is_illustration": false
     },
     {
       "id": "sur-le-ring",
@@ -338,8 +381,15 @@
       "source": "Photo datée du 12 septembre 2026",
       "world": "preparation",
       "marker": "log",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Des téléphones levés tout autour du ring. Avant, ça m'aurait impressionné. Aujourd'hui, ça me donne envie d'en montrer encore plus.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "ring_public",
+      "cover_is_illustration": false
     },
     {
       "id": "saison-2026-2027",
@@ -364,8 +414,15 @@
       "source": "Feuille de route du management",
       "world": "preparation",
       "marker": "territory",
-      "message": null,
-      "missions": []
+      "place": "Normandie",
+      "journal": {
+        "text": "Je suis ici. Cette saison, l'objectif est simple : m'imposer en Normandie, puis aller chercher le niveau national.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "sac_couleur",
+      "cover_is_illustration": false
     },
     {
       "id": "brothers-kitchen",
@@ -392,8 +449,15 @@
       "source": "Partenariat signé, photos du 6 novembre 2026",
       "world": "preparation",
       "marker": "checkpoint",
-      "message": null,
-      "missions": []
+      "place": "Le Havre",
+      "journal": {
+        "text": "Brothers Kitchen me rejoint. Bien manger, c'est la moitié de la préparation, et maintenant j'ai une vraie équipe derrière mon assiette. Merci la famille.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "bk_equipe",
+      "cover_is_illustration": false
     },
     {
       "id": "gala-19-decembre",
@@ -418,8 +482,15 @@
       "source": "Communiqué par le management",
       "world": "trials",
       "marker": "boss",
-      "message": null,
-      "missions": []
+      "place": "Lieu à confirmer",
+      "journal": {
+        "text": "19 décembre : je remonte sur le ring. Le lieu sera annoncé très vite. Dans ma tête, le combat a déjà commencé.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "sparring_nb",
+      "cover_is_illustration": true
     },
     {
       "id": "cfa-2027",
@@ -445,8 +516,15 @@
       "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)",
       "world": "trials",
       "marker": "boss",
-      "message": null,
-      "missions": []
+      "place": "France",
+      "journal": {
+        "text": "Les championnats de France, c'est la porte du niveau national. Ma place dépend de la sélection régionale. Je m'entraîne comme si j'y étais déjà.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "halteres",
+      "cover_is_illustration": true
     },
     {
       "id": "coupe-normandie-2027",
@@ -466,8 +544,15 @@
       "source": "Communiqué par le management",
       "world": "trials",
       "marker": "boss",
-      "message": null,
-      "missions": []
+      "place": "Normandie",
+      "journal": {
+        "text": "La Coupe de Normandie, c'est à la maison. La date n'est pas encore fixée, la motivation, elle, l'est.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "pushup",
+      "cover_is_illustration": true
     },
     {
       "id": "coupe-de-france-2027",
@@ -491,10 +576,17 @@
       "partners": [],
       "episode": null,
       "source": "FFBoxe, calendrier des compétitions nationales (mis à jour le 27 octobre 2026)",
-      "world": "ascension",
+      "world": "trials",
       "marker": "boss",
-      "message": null,
-      "missions": []
+      "place": "France",
+      "journal": {
+        "text": "Juin 2027, la Coupe de France. Rien n'est confirmé, tout se prépare. Chaque séance d'aujourd'hui compte pour ce rendez-vous.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "ballon",
+      "cover_is_illustration": true
     },
     {
       "id": "la28",
@@ -516,8 +608,15 @@
       "source": "Dates officielles : CIO, olympics.com",
       "world": "conquest",
       "marker": "treasure",
-      "message": null,
-      "missions": []
+      "place": "Los Angeles",
+      "journal": {
+        "text": "Los Angeles 2028. Je sais que rien n'est acquis et que la route est longue. Mais c'est mon cap, et je ne le lâcherai pas. Rejoignez ma conquête !",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      },
+      "cover": "portrait_nb",
+      "cover_is_illustration": false
     }
   ],
   "north_star": {
@@ -549,114 +648,95 @@
   },
   "missions": [],
   "missions_note": "Les missions sont définies ou approuvées par Tidiane. Aucune n'est publiée à ce jour.",
-  "markers": {
-    "treasure": {
-      "label": "Treasure",
-      "fr": "Le trésor",
-      "size": 46
-    },
-    "boss": {
-      "label": "Boss Battle",
-      "fr": "Grande compétition",
-      "size": 34
-    },
-    "victory": {
-      "label": "Victory",
-      "fr": "Accomplissement vérifié",
-      "size": 34
-    },
-    "territory": {
-      "label": "Territory",
-      "fr": "Territoire en cours",
-      "size": 28
-    },
-    "checkpoint": {
-      "label": "Checkpoint",
-      "fr": "Moment déterminant",
-      "size": 22
-    },
-    "log": {
-      "label": "Log",
-      "fr": "Épisode du quotidien",
-      "size": 13
-    }
-  },
   "worlds": [
     {
       "id": "origins",
-      "no": "00",
-      "name": "The Origins",
-      "fr": "Les origines",
+      "no": "1",
+      "name": "Les origines",
       "period": "Avant 2025",
-      "coords": "14°41′N · 17°27′W",
       "place": "Dakar → Le Havre",
+      "coords": "14°41′N · 17°27′W",
       "visibility": "revealed",
+      "island": {
+        "x": -36,
+        "z": 30,
+        "r": 7
+      },
       "seed": 3
     },
     {
       "id": "foundations",
-      "no": "01",
-      "name": "The Foundations",
-      "fr": "Les fondations",
+      "no": "2",
+      "name": "Les premiers rounds",
       "period": "2025",
-      "coords": "49°29′N · 0°06′E",
       "place": "Le Havre",
+      "coords": "49°29′N · 0°06′E",
       "visibility": "revealed",
+      "island": {
+        "x": -18,
+        "z": 8,
+        "r": 9
+      },
       "seed": 7
     },
     {
       "id": "preparation",
-      "no": "02",
-      "name": "The Preparation",
-      "fr": "La préparation",
+      "no": "3",
+      "name": "La préparation",
       "period": "2026",
+      "place": "Le Havre",
       "coords": "49°29′N · 0°06′E",
-      "place": "Le Havre · Normandie",
       "visibility": "revealed",
+      "island": {
+        "x": 6,
+        "z": -4,
+        "r": 14
+      },
       "seed": 11
     },
     {
       "id": "trials",
-      "no": "03",
-      "name": "The Trials",
-      "fr": "Les épreuves",
-      "period": "Déc. 2026 – fév. 2027",
-      "coords": "49°N · 0°E",
-      "place": "Normandie",
+      "no": "4",
+      "name": "Les épreuves",
+      "period": "2026 – 2027",
+      "place": "Normandie · France",
+      "coords": "46°N · 2°E",
       "visibility": "partial",
+      "island": {
+        "x": 30,
+        "z": -20,
+        "r": 11
+      },
       "seed": 17
     },
     {
-      "id": "ascension",
-      "no": "04",
-      "name": "The Ascension",
-      "fr": "L'ascension",
-      "period": "Printemps – été 2027",
-      "coords": "46°N · 2°E",
-      "place": "France",
-      "visibility": "partial",
-      "seed": 23
-    },
-    {
       "id": "conquest",
-      "no": "05",
-      "name": "The Final Conquest",
-      "fr": "La conquête finale",
+      "no": "5",
+      "name": "Los Angeles 2028",
       "period": "Juillet 2028",
-      "coords": "34°03′N · 118°14′W",
       "place": "Los Angeles",
+      "coords": "34°03′N · 118°14′W",
       "visibility": "partial",
+      "island": {
+        "x": 50,
+        "z": -48,
+        "r": 10
+      },
       "seed": 29
     },
     {
       "id": "beyond",
-      "no": "??",
-      "name": "The World Beyond",
-      "fr": "To be discovered",
+      "no": "?",
+      "name": "Et après…",
       "period": "Au-delà de 2028",
-      "coords": "—",
-      "place": "Territoire inexploré",
+      "place": "",
+      "coords": "",
       "visibility": "fog",
+      "island": {
+        "x": 66,
+        "z": -74,
+        "r": 9
+      },
       "seed": 31
     }
   ]

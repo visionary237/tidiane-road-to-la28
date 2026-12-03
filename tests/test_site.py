@@ -136,15 +136,18 @@ sitemap = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
 for f in pages:
     loc = "" if f == "index.html" else f
     check(f"/{loc}</loc>" in sitemap, f"sitemap : {f} absent")
-# Expédition : mondes, marqueurs, messages et contact
+# Voyage : chapitres, journal de Tidiane, contact
 worlds = {w["id"] for w in data.get("worlds", [])}
+drafts = []
 for e in data["events"]:
-    check(e.get("world") in worlds, f"{e['id']} : monde inconnu")
-    check(e.get("marker") in data.get("markers", {}), f"{e['id']} : marqueur inconnu")
-    check(e.get("message") is None or e.get("message_validated_by_tidiane") is True,
-          f"{e['id']} : message attribué à Tidiane sans validation explicite")
+    check(e.get("world") in worlds, f"{e['id']} : chapitre inconnu")
+    j = e.get("journal") or {}
+    check(j.get("author") == "tidiane" and j.get("text"), f"{e['id']} : page de journal absente")
+    check(j.get("status") in ("a-valider", "valide"), f"{e['id']} : statut de journal inconnu")
+    if j.get("status") == "a-valider":
+        drafts.append(e["id"])
     check(e["status"] in ("termine", "en-cours") or not e.get("result"), f"{e['id']} : résultat sur une étape non disputée")
-check(all(m.get("approved_by_tidiane") for m in data.get("missions", [])), "missions : publiées sans approbation de Tidiane")
+    check(not e.get("cover") or os.path.exists(os.path.join(ROOT, "assets", "img", e["cover"] + "-800.webp")), f"{e['id']} : visuel introuvable")
 check(data["management"]["phone"] == "07 64 46 94 42", "management : numéro de téléphone")
 for f, (_, src) in parsed.items():
     check("06 16 62 84 86" not in src, f"{f} : ancien numéro de téléphone")
@@ -156,4 +159,6 @@ if FAILS:
     for m in FAILS:
         print(" -", m)
     sys.exit(1)
+if drafts:
+    print(f"Rappel : {len(drafts)} page(s) de journal rédigée(s) par le management, à faire valider par Tidiane avant la mise en ligne")
 print(f"OK · {len(pages)} pages, {len(ids)} étapes, {len(episodes)} épisodes vérifiés")

@@ -35,10 +35,10 @@ EPISODES.sort(key=lambda e: e["episode"])
 NAV = [
     ("index.html", "Accueil", "00"),
     ("athlete.html", "L’athlète", "01"),
-    ("road-to-la28.html", "The Journey", "02"),
-    ("journal.html", "Captain’s Log", "03"),
-    ("media.html", "The Vault", "04"),
-    ("partenaires.html", "Allies", "05"),
+    ("road-to-la28.html", "Le voyage", "02"),
+    ("journal.html", "Journal de bord", "03"),
+    ("media.html", "Médias", "04"),
+    ("partenaires.html", "Partenaires", "05"),
     ("contact.html", "Contact", "06"),
 ]
 CTA_NAV = ("devenir-partenaire.html", "Devenir partenaire")
@@ -85,7 +85,7 @@ def mgmt_name():
 
 def json_script():
     """Données publiques embarquées dans la page (lues par site.js, remplaçables par un endpoint)."""
-    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "markers", "north_star", "missions", "events")}
+    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "events")}
     pub["management"] = {k: M[k] for k in ("name", "url")}
     raw = json.dumps(pub, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/json" id="site-data">{raw}</script>'
@@ -163,7 +163,7 @@ def page(slug, title, desc, body, og_image="assets/img/og-tidiane.jpg", jsonld=N
         <p class="muted">Tidiane Diop, boxeur amateur en catégorie 60 kg, basé au Havre. Los Angeles 2028 est un objectif sportif, pas une qualification acquise.</p>
         <p class="mono muted">Management · {mgmt_name()}</p>
       </div>
-      <div><h2>Le parcours</h2><ul><li><a href="athlete.html">L’athlète</a></li><li><a href="road-to-la28.html">The Journey · la carte</a></li><li><a href="journal.html">Captain’s Log · journal de bord</a></li><li><a href="media.html">The Vault · médiathèque</a></li><li><a href="partenaires.html">Allies · partenaires</a></li></ul></div>
+      <div><h2>Le parcours</h2><ul><li><a href="athlete.html">L’athlète</a></li><li><a href="road-to-la28.html">Le voyage</a></li><li><a href="journal.html">Journal de bord</a></li><li><a href="media.html">Médias</a></li><li><a href="partenaires.html">Partenaires</a></li></ul></div>
       <div><h2>Partenaires</h2><ul><li><a href="partenaires.html">Partenaires actuels</a></li><li><a href="devenir-partenaire.html">Devenir partenaire</a></li><li><a href="opportunites.html">Opportunités</a></li><li><a href="dossier-sponsoring.html">Dossier sponsoring</a></li></ul></div>
       <div><h2>Suivre</h2><ul><li><a href="{INSTAGRAM}" rel="noopener" target="_blank">Instagram @{P['handle']}</a></li><li><a href="{TIKTOK}" rel="noopener" target="_blank">TikTok @{P['handle']}</a></li><li><a href="contact.html">Contacter le management</a></li></ul></div>
     </div>
@@ -297,7 +297,7 @@ pages["index.html"] = ("Tidiane Diop — Road to LA28",
   <figure class="c-8-13 photo bw tall push-down">{pic('sac_nb', ALT['sac_nb'], '(min-width: 900px) 38vw, 100vw')}<figcaption>Au sac · 11 juin 2026</figcaption></figure>
 </div></section>
 <section class="section alt"><div class="wrap stack-lg">
-  <div class="stack">{chapter('04', 'Allies · partenaires actuels')}<h2>Ils accompagnent l’expédition</h2></div>
+  <div class="stack">{chapter('04', 'Partenaires actuels')}<h2>Ils accompagnent l’expédition</h2></div>
   <div>{partner_rows}</div>
 </div></section>
 <section class="section"><div class="wrap stack-lg">
@@ -366,14 +366,14 @@ pages["athlete.html"] = ("L’athlète — Tidiane Diop",
   </div>
 </div></section>
 <section class="section alt"><div class="wrap stack-lg">
-  <div class="stack"><p class="label">Legacy · palmarès vérifié</p><h2>Les lauriers officiels</h2><p class="muted">Seuls les résultats communiqués et justifiables apparaissent ici.</p></div>
+  <div class="stack"><p class="label">Palmarès vérifié</p><h2>Les lauriers officiels</h2><p class="muted">Seuls les résultats communiqués et justifiables apparaissent ici.</p></div>
   <div class="table-wrap"><table>
     <thead><tr><th>Année</th><th>Compétition</th><th>Catégorie</th><th>Résultat</th><th>Source</th></tr></thead>
     <tbody>{titles_rows}</tbody>
   </table></div>
 </div></section>
 <section class="section"><div class="wrap stack-lg">
-  <div class="stack"><p class="label">The Crew · l’équipe</p><h2>L’équipage</h2></div>
+  <div class="stack"><p class="label">L’équipe</p><h2>Ceux qui l’entourent</h2></div>
   <div class="people">
     {person('Encadrement', 'Coach du peuple', 'Houdé, coach de sports de combat suivi par plus de 50 000 personnes sur Instagram et TikTok. Il accompagne la préparation de Tidiane.', thumb='av_coach', links=[('Instagram', 'https://www.instagram.com/coach_du_peuple/'), ('TikTok', 'https://www.tiktok.com/@coach_du_peuple')])}
     {person('Club', 'ROAD · Ring Olympique Alain Dessaux', 'Club de boxe de Déville-lès-Rouen, salle Guynemer. Tidiane y combat sous les couleurs violettes du club.', thumb='av_road', links=[('Instagram', 'https://www.instagram.com/road_deville/')])}
@@ -383,105 +383,81 @@ pages["athlete.html"] = ("L’athlète — Tidiane Diop",
     {person('Athlète', P['name'], 'Les entraînements, les combats et les coulisses, chaque semaine.', thumb='av_tidiane', links=[('Instagram', INSTAGRAM), ('TikTok', TIKTOK)])}
   </div>
 </div></section>
-{cta_band('Suivre la suite', 'Chaque étape du parcours est racontée dans le journal de bord.', ('journal.html', 'Lire le journal'), ('road-to-la28.html', 'Voir la carte'))}""", PERSON_LD)
+{cta_band('Suivre la suite', 'Chaque étape du parcours est racontée dans le journal de bord.', ('journal.html', 'Lire le journal'), ('road-to-la28.html', 'Suivre le voyage'))}""", PERSON_LD)
 
-# ---------------------------------------------------------------- carte narrative (The Journey · Expedition Map)
+# ---------------------------------------------------------------- le voyage (journal de bord en 3D)
 WORLDS = DATA.get("worlds", [])
-MARKERS = DATA.get("markers", {})
-NORTH = DATA.get("north_star", {})
+WORLD = {w["id"]: w for w in WORLDS}
 
 
-def timeline_items():
-    """Repli sans JavaScript (et impression) : tous les épisodes, groupés par monde."""
-    out = []
+def step_card(e, i):
+    w = WORLD.get(e.get("world"), {})
+    img = pic(e["cover"], ALT[e["cover"]], "(min-width: 1000px) 30vw, 90vw") if e.get("cover") else '<div class="sc-noimg" aria-hidden="true"></div>'
+    tag = "" if e["status"] in ("termine", "en-cours") else status_tag(e["status"])
+    here = '<span class="here-pill">Tidiane est ici</span>' if e["status"] == "en-cours" else ""
+    return (f'<article class="step-card" id="etape-{e["id"]}"><a class="sc-link" href="#{e["id"]}" data-step="{e["id"]}">'
+            f'<div class="sc-img">{img}{here}</div><div class="sc-txt">'
+            f'<p class="sc-kicker">Étape {i + 1} · {esc(e["date_label"])} · {esc(e.get("place", ""))}</p>'
+            f'<h3>{esc(e["title"])}</h3><p class="sc-quote">« {esc(e["journal"]["text"])} »</p>{tag}</div></a></article>')
+
+
+def all_steps():
+    out, i = [], 0
     for w in WORLDS:
         evs = [e for e in EVENTS if e.get("world") == w["id"]]
-        out.append(f'<li class="tl-world" id="world-{w["id"]}"><span class="mono">World {esc(w["no"])} · {esc(w["period"])}</span><h3>{esc(w["name"])}</h3></li>')
-        if not evs:
-            out.append('<li class="tl-fog"><span class="mono muted">To be discovered</span></li>')
+        cards = ""
         for e in evs:
-            m = MARKERS.get(e.get("marker"), {})
-            scale = "major" if e.get("marker") in ("boss", "victory", "treasure", "territory") else "minor"
-            out.append(
-                f'<li class="{scale}" id="{e["id"]}" data-id="{e["id"]}">'
-                f'<a class="tl-btn" href="#{e["id"]}"><span class="dot s-{e["status"]}" aria-hidden="true"></span>'
-                f'<span class="date">{esc(e["date_label"])} · {esc(m.get("fr", ""))}</span><span class="tl-title">{esc(e["title"])}</span>'
-                f'<span class="muted">{esc(e["summary"])}</span>{status_tag(e["status"])}</a></li>')
+            cards += step_card(e, i); i += 1
+        if not evs:
+            cards = '<article class="step-card fog"><div class="sc-txt"><p class="sc-kicker">La suite</p><h3>Cette page n’est pas encore écrite</h3><p class="sc-quote">Ce qui viendra après Los Angeles, Tidiane l’écrira ici.</p></div></article>'
+        out.append(f'<section class="steps-chapter" aria-labelledby="ch-{w["id"]}"><header><span class="ch-no">Chapitre {esc(w["no"])}</span>'
+                   f'<h3 id="ch-{w["id"]}">{esc(w["name"])}</h3><span class="muted">{esc(w["period"])}{" · " + esc(w["place"]) if w.get("place") else ""}</span></header>'
+                   f'<div class="steps-row">{cards}</div></section>')
     return "".join(out)
 
 
-def panel_static(e):
-    img = pic(e["photos"][0], ALT[e["photos"][0]], '(min-width: 1000px) 40vw, 100vw') if e["photos"] else ""
-    return f"""<div class="fiche-media"><div class="fiche-main">{img}</div></div>
-<div class="fiche-body">
-  <div class="meta">{status_tag(e['status'])}<span class="date">{esc(e['date_label'])}</span></div>
-  <h2>{esc(e['title'])}</h2>
-  <p class="body">{esc(e['body'])}</p>
-</div>"""
-
-
-CURRENT = next(e for e in EVENTS if e["status"] == "en-cours")
-world_chips = "".join(
-    f'<a class="wchip{" is-fog" if w["visibility"] == "fog" else ""}" href="#world-{w["id"]}" data-world="{w["id"]}"><span class="mono">{esc(w["no"])}</span>{esc(w["name"])}</a>'
-    for w in WORLDS)
-legend_items = "".join(
-    f'<li><span class="glyph g-{k}" aria-hidden="true"></span><span><b>{esc(v["label"])}</b> {esc(v["fr"])}</span></li>'
-    for k, v in MARKERS.items())
 upcoming_rows = "".join(
-    f'<tr><td><b>{esc(e["date_label"])}</b></td><td><a href="#{e["id"]}">{esc(e["title"])}</a></td><td>{esc(MARKERS.get(e.get("marker"), {}).get("label", ""))}</td><td>{status_tag(e["status"])}</td><td class="muted">{esc(e["source"])}</td></tr>'
+    f'<tr><td><b>{esc(e["date_label"])}</b></td><td><a href="#{e["id"]}" data-step="{e["id"]}">{esc(e["title"])}</a></td><td>{esc(e.get("place", ""))}</td><td>{status_tag(e["status"])}</td></tr>'
     for e in EVENTS if e["status"] in ("a-venir", "a-confirmer"))
-territories = "".join(
-    f'<div class="tier"><span class="tier-no">Territory {i + 1}{" · en cours d’exploration" if s["status"] == "en-cours" else ""}</span><h3>{esc(s["name"])}</h3><p class="muted">{esc(d)}</p></div>'
-    for i, (s, d) in enumerate(zip(NORTH.get("steps", []), [
-        "Confirmer le niveau en Normandie après le laurier de vice-champion 2025.",
-        "Se mesurer aux championnats de France applicables.",
-        "Tournois pertinents, à identifier avec l’encadrement.",
-        "Le processus de qualification olympique de l’instance compétente."])))
-missions_html = "".join(f'<li>{esc(m["title"])}</li>' for m in DATA.get("missions", [])) or ""
-missions_block = (f'<ul class="missions">{missions_html}</ul>' if missions_html else
-    f'<div class="empty-state"><span class="mono">Aucune mission publiée</span><p>{esc(DATA.get("missions_note", ""))} Elles apparaîtront ici, dans ses mots, dès qu’il les aura validées.</p></div>')
 
-pages["road-to-la28.html"] = ("The Journey — Road to LA28 · Tidiane Diop",
- "La carte de l’expédition de Tidiane Diop vers Los Angeles 2028 : chaque combat, chaque allié, chaque séance, épisode par épisode.",
- f"""<section class="page-head expedition-head"><div class="wrap g12">
-  <div class="c-1-9 stack">{chapter('02', 'The Journey · Expedition Map')}<h1>Une carte. Un cap. Los Angeles.</h1>
-  <p class="lead">Chaque point est un épisode réel de la route de Tidiane : les combats, les alliés, et les séances que personne ne voit. Touchez un point, l’épisode s’ouvre.</p></div>
-  <div class="c-9-13 stack-sm push-down"><p class="count display" style="font-size:clamp(3rem,6vw,4.6rem);color:var(--violet-hi)"><span data-countdown="2028-07-14">—</span></p><p class="mono muted">jours avant l’ouverture des Jeux de Los Angeles. The Conquest : un cap, pas une qualification acquise.</p></div>
-</div></section>
-<section class="section tight expedition"><div class="wrap">
-  <div class="savegame no-print" id="savegame" hidden>
-    <div class="stack-sm"><span class="mono">Save game</span><p id="save-text"></p></div>
-    <div class="actions"><button class="btn btn-primary btn-sm" type="button" id="save-continue">Continue the journey <span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-line btn-sm" type="button" id="save-reset">Recommencer</button></div>
+pages["road-to-la28.html"] = ("Le voyage — Journal de bord de Tidiane Diop · Road to LA28",
+ "De Dakar à Los Angeles 2028 : suivez la route du boxeur Tidiane Diop étape par étape, racontée par lui, dans un monde à explorer.",
+ f"""<section class="voyage" id="voyage" aria-label="Le voyage de Tidiane, de Dakar à Los Angeles">
+  <div class="v-stage" id="v-stage">
+    <canvas id="v-canvas" aria-hidden="true"></canvas>
+    <div class="v-fallback" aria-hidden="true">{pic('portrait_nb', '', '100vw', eager=True)}</div>
+    <div class="v-labels" id="v-labels" aria-hidden="true"></div>
   </div>
-  <nav class="worlds-nav no-print" aria-label="Chapitres de l’expédition">{world_chips}</nav>
-  <details class="marker-legend no-print"><summary class="mono">Lire la carte</summary><ul>{legend_items}</ul><p class="muted">Ligne pleine : la route parcourue. Pointillés : la route à venir. Brume : dates ou participations à confirmer.</p></details>
-  <div class="journey">
-    <div class="chart" id="map" role="group" aria-label="Carte de l’expédition, du Sénégal à Los Angeles">
-      <svg class="sea" aria-hidden="true"></svg>
+  <div class="v-hud">
+    <p class="v-chapter" id="v-chapter" aria-live="polite"><span class="mono">Journal de bord</span><strong>De Dakar à Los Angeles</strong></p>
+    <div class="v-tools"><button class="v-tool" type="button" id="v-overview">Vue d’ensemble</button><a class="v-tool" href="#toutes-les-etapes">Toutes les étapes</a></div>
+  </div>
+  <div class="v-intro" id="v-intro">
+    <div class="v-intro-in">
+      <p class="mono">Le journal de bord de Tidiane Diop</p>
+      <h1>De Dakar à Los&nbsp;Angeles.</h1>
+      <p class="lead">Une route, des combats, et tout ce qu’on ne voit pas entre les deux. Je vous raconte chaque étape. Rejoignez ma conquête&nbsp;!</p>
+      <div class="actions"><button class="btn btn-primary" type="button" id="v-start">Commencer le voyage <span class="arrow" aria-hidden="true">→</span></button><button class="btn btn-line" type="button" id="v-restart" hidden>Recommencer depuis Dakar</button></div>
+      <p class="mono muted v-howto">Faites glisser pour explorer · Touchez une balise pour ouvrir une étape</p>
     </div>
-    <ol class="timeline" id="timeline">{timeline_items()}</ol>
-    <div class="scrim" id="scrim" hidden></div>
-    <aside class="panel" id="panel" aria-live="polite" aria-label="Fiche épisode">
-      <div class="panel-bar"><span class="mono" id="panel-count"></span><span class="panel-bar-actions"><button class="btn btn-line btn-sm" type="button" id="panel-full" hidden>Plein écran</button><button class="btn btn-line btn-sm panel-close" type="button" id="panel-close">Retour à la carte</button></span></div>
-      <div id="panel-content">{panel_static(CURRENT)}</div>
-    </aside>
   </div>
+  <article class="v-card" id="v-card" aria-live="polite" hidden></article>
+  <nav class="v-rail" id="v-rail" aria-label="Étapes du voyage" hidden></nav>
+  <aside class="v-drawer" id="v-drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <div class="d-bar"><span class="mono" id="d-count"></span><button class="btn btn-line btn-sm" type="button" id="d-close">Retour au voyage</button></div>
+    <div id="d-content"></div>
+  </aside>
+</section>
+<section class="section" id="toutes-les-etapes"><div class="wrap stack-lg">
+  <div class="stack"><p class="label">Toutes les étapes</p><h2>Le journal, page par page</h2><p class="muted">Chaque étape s’ouvre dans le voyage. Les textes sont écrits par Tidiane, ou avec lui.</p></div>
+  {all_steps()}
 </div></section>
 <section class="section alt"><div class="wrap stack-lg">
-  <div class="g12"><div class="c-1-7 stack"><p class="label">North Star</p><h2>{esc(NORTH.get('destination', 'Los Angeles 2028'))}</h2><p class="body">{esc(NORTH.get('statement', ''))}</p></div>
-  <div class="c-8-13 push-down empty-state"><span class="mono">Le cap, dans ses mots</span><p>Pourquoi Los Angeles, ce que Tidiane veut prouver, ce à quoi il s’engage : ces mots seront les siens, publiés après sa validation. Personne ne parle à sa place.</p></div></div>
-  <div class="stack"><p class="label">Territories</p><p class="muted">Quatre territoires avant le trésor. Aucun pourcentage de progression : la route se mesure en résultats officiels, pas en estimations.</p></div>
-  <div class="tiers" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">{territories}</div>
+  <div class="stack"><p class="label">Calendrier</p><h2>Les prochains rendez-vous</h2><p class="muted">Données au {fr_date(TODAY)}. Les participations non confirmées sont indiquées comme telles.</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Rendez-vous</th><th>Lieu</th><th>État</th></tr></thead><tbody>{upcoming_rows}</tbody></table></div>
 </div></section>
-<section class="section"><div class="wrap g12">
-  <div class="c-1-6 stack"><p class="label">Missions</p><h2>Les missions de Tidiane</h2></div>
-  <div class="c-7-13 push-down">{missions_block}</div>
-</div></section>
-<section class="section alt"><div class="wrap stack-lg">
-  <div class="stack"><p class="label">Expedition Map · calendrier</p><h2>Les prochaines épreuves</h2><p class="muted">Données au {fr_date(TODAY)}. Les participations non confirmées sont indiquées comme telles.</p></div>
-  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Épreuve</th><th>Marqueur</th><th>État</th><th>Source</th></tr></thead><tbody>{upcoming_rows}</tbody></table></div>
-</div></section>
-{cta_band('Devenir un allié de l’expédition', 'Chaque territoire a ses besoins : préparation, déplacements, récupération. Votre entreprise peut porter une étape et apparaître sur la carte.')}""", None, True)
+{cta_band('Rejoignez ma conquête !', 'Chaque étape a ses besoins : préparation, déplacements, récupération. Votre entreprise peut porter une étape du voyage et apparaître dans le journal.', ('devenir-partenaire.html', 'Devenir partenaire'), ('contact.html', 'Nous écrire'))}
+<script type="module" src="assets/journey.js"></script>""", None, True)
 
 
 # ---------------------------------------------------------------- journal
@@ -504,12 +480,13 @@ def episode_article(i, e):
     <p class="ep-no-big" aria-hidden="true">{no}</p>
     <p class="date">Épisode {no} · {esc(e['date_label'])} · {esc(TYPES[e['type']]['label'])}</p>
     <h2>{esc(e['title'])}</h2>
+    {f'<blockquote class="c-quote big"><p>« {esc(e["journal"]["text"])} »</p><footer>Tidiane</footer></blockquote>' if e.get('journal') else ''}
     <div class="body"><p>{esc(e['body'])}</p></div>
     {f'<p class="muted">Résultat vérifié : <b style="color:var(--paper)">{esc(e["result"])}</b></p>' if e['result'] else ''}
     {f'<p class="muted">Partenaires impliqués : {partners}</p>' if partners else ''}
     {f'<ul class="list">{vids}</ul>' if vids else ''}
     <p class="source">Source : {esc(e['source'])}</p>
-    <div class="actions"><a class="btn btn-line btn-sm" href="road-to-la28.html#{e['id']}">Voir l’étape sur la carte</a><button class="btn btn-line btn-sm" type="button" data-share="ep-{no}" data-title="{esc(e['title'])}">Partager</button></div>
+    <div class="actions"><a class="btn btn-line btn-sm" href="road-to-la28.html#{e['id']}">Voir l’étape dans le voyage</a><button class="btn btn-line btn-sm" type="button" data-share="ep-{no}" data-title="{esc(e['title'])}">Partager</button></div>
     <nav class="ep-nav" aria-label="Épisodes voisins">
       {f'<a href="#ep-{prev_e["episode"]:02d}">← Épisode {prev_e["episode"]:02d} · {esc(prev_e["title"])}</a>' if prev_e else '<span></span>'}
       {f'<a href="#ep-{next_e["episode"]:02d}">Épisode {next_e["episode"]:02d} · {esc(next_e["title"])} →</a>' if next_e else '<span class="muted">Prochain épisode après le gala du 19 décembre</span>'}
@@ -522,7 +499,7 @@ def episode_article(i, e):
 pages["journal.html"] = ("Journal de bord — Tidiane Diop",
  "Le journal de bord de Tidiane Diop : épisodes numérotés et datés de sa préparation, de ses combats et de ses collaborations.",
  f"""<section class="page-head"><div class="wrap g12">
-  <div class="c-1-9 stack">{chapter('03', 'Captain’s Log · journal de bord')}<h1>Le carnet de route</h1>
+  <div class="c-1-9 stack">{chapter('03', 'Journal de bord')}<h1>Le carnet de route</h1>
   <p class="lead">Des épisodes courts, numérotés et datés. Rien d’inventé : chaque épisode s’appuie sur une photo, une publication ou un résultat.</p></div>
 </div></section>
 <section class="section tight"><div class="wrap stack">
@@ -530,7 +507,7 @@ pages["journal.html"] = ("Journal de bord — Tidiane Diop",
   <nav class="episodes" aria-label="Liste des épisodes">{ep_rows}</nav>
 </div></section>
 {''.join(episode_article(i, e) for i, e in enumerate(EPISODES))}
-{cta_band('La suite s’écrit le 19 décembre', 'Prochaine étape : le gala du 19 décembre 2026. Le prochain épisode paraît juste après.', ('road-to-la28.html', 'Voir la carte'), ('index.html#newsletter-form', 'Recevoir les nouvelles'))}""", None, True)
+{cta_band('La suite s’écrit le 19 décembre', 'Prochaine étape : le gala du 19 décembre 2026. Le prochain épisode paraît juste après.', ('road-to-la28.html', 'Suivre le voyage'), ('index.html#newsletter-form', 'Recevoir les nouvelles'))}""", None, True)
 
 # ---------------------------------------------------------------- média
 GALLERY = [
@@ -544,7 +521,7 @@ gal = "".join(
 pages["media.html"] = ("Media & Stories — Tidiane Diop",
  "Photos, vidéos et coulisses de la préparation de Tidiane Diop : entraînements, portraits, combats.",
  f"""<section class="page-head"><div class="wrap stack">
-  {chapter('04', 'The Vault · médiathèque')}<h1>La préparation en images</h1>
+  {chapter('04', 'Médias')}<h1>La préparation en images</h1>
   <p class="lead">Entraînements, portraits et coulisses. Les vidéos sont publiées en premier sur Instagram et TikTok.</p>
   <div class="actions"><a class="btn btn-primary btn-sm" href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @{P['handle']}</a><a class="btn btn-line btn-sm" href="{TIKTOK}" target="_blank" rel="noopener">TikTok @{P['handle']}</a></div>
 </div></section>
@@ -568,7 +545,7 @@ PF = PARTNERS["planete-fitness"]
 pages["partenaires.html"] = ("Partenaires — Tidiane Diop",
  "Les entreprises qui accompagnent Tidiane Diop : Brothers Kitchen, partenaire officiel nutrition, et Planète Fitness Le Havre.",
  f"""<section class="page-head"><div class="wrap stack">
-  {chapter('05', 'Allies · partenaires')}<h1>Ils font avancer l’expédition</h1>
+  {chapter('05', 'Partenaires')}<h1>Ils font avancer l’expédition</h1>
   <p class="lead">Des entreprises du Havre qui croient au projet et s’engagent concrètement à ses côtés.</p>
 </div></section>
 <section class="section" id="{BK['id']}"><div class="wrap g12">

@@ -9,10 +9,12 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isDesk = () => window.matchMedia("(min-width: 1000px)").matches;
 
+// Point d'intérêt de chaque photo (data/site.json → photo_focus, ou focus_x/focus_y d'un média Marine Ford OS)
+let FOCUS = {};
 function picture(name, alt, sizes, eager) {
-  if (/^(https?:)?\//.test(name)) return `<img src="${esc(name)}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async">`;
+  if (/^(https?:)?\//.test(name)) return `<img src="${esc(name)}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"${FOCUS[name] ? ` style="object-position:${esc(FOCUS[name])}"` : ""}>`;
   return `<picture><source type="image/avif" srcset="assets/img/${name}-800.avif 800w, assets/img/${name}-1600.avif 1600w" sizes="${sizes}">` +
-    `<img src="assets/img/${name}-800.webp" srcset="assets/img/${name}-800.webp 800w, assets/img/${name}-1600.webp 1600w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"></picture>`;
+    `<img src="assets/img/${name}-800.webp" srcset="assets/img/${name}-800.webp 800w, assets/img/${name}-1600.webp 1600w" sizes="${sizes}" alt="${esc(alt)}"${eager ? "" : ' loading="lazy"'} decoding="async"${FOCUS[name] ? ` style="object-position:${esc(FOCUS[name])}"` : ""}></picture>`;
 }
 
 /* ---------------- Données ---------------- */
@@ -30,7 +32,8 @@ async function loadData() {
     clearTimeout(t);
     if (!r.ok) throw new Error(r.status);
     const remote = await r.json();
-    if (remote && remote.events && remote.events.length) return remote;
+    // Format du site (ex. fonction public-journey de Marine Ford OS) : fusionné sur les données embarquées
+    if (remote && remote.events && remote.events.length) return { ...base, ...remote, photo_focus: { ...(base.photo_focus || {}), ...(remote.photo_focus || {}) } };
     if (window.MFOS && window.MFOS.isPayload(remote)) {
       const d = window.MFOS.toSite(remote, base);
       if (d.events && d.events.length) return d;
@@ -46,6 +49,7 @@ const writeSave = (s) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s
 
 /* ---------------- Interface (2D) ---------------- */
 function Voyage(D) {
+  FOCUS = D.photo_focus || {};
   const statuses = D.statuses || {};
   const worlds = (D.worlds || []).length ? D.worlds : [{ id: "_", no: "1", name: "Le voyage", period: "", visibility: "revealed", island: { x: 0, z: 0, r: 14 } }];
   const W = Object.fromEntries(worlds.map((w) => [w.id, w]));

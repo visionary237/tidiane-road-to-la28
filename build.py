@@ -61,6 +61,7 @@ def fr_date(iso):
 def pic(name, alt, sizes="100vw", cls="", eager=False, pos=None):
     """<picture> AVIF + WebP, dimensions explicites (CLS), chargement différé hors écran."""
     w, h = META[name]
+    pos = pos or DATA.get("photo_focus", {}).get(name)
     style = f' style="object-position:{pos}"' if pos else ""
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
@@ -85,7 +86,7 @@ def mgmt_name():
 
 def json_script():
     """Données publiques embarquées dans la page (lues par site.js, remplaçables par un endpoint)."""
-    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "events")}
+    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "photo_focus", "events")}
     pub["management"] = {k: M[k] for k in ("name", "url")}
     raw = json.dumps(pub, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/json" id="site-data">{raw}</script>'

@@ -739,5 +739,26 @@
       },
       "seed": 31
     }
-  ]
+  ],
+  "photo_focus": {
+    "ballon": "45% 4%",
+    "bk_equipe": "50% 25%",
+    "bk_facade": "50% 45%",
+    "bk_plat": "50% 50%",
+    "bk_salle": "50% 50%",
+    "garde": "50% 20%",
+    "halteres": "55% 12%",
+    "kettlebell": "65% 14%",
+    "pattes": "50% 8%",
+    "portrait_nb": "45% 30%",
+    "profil_dore": "60% 20%",
+    "pushup": "45% 60%",
+    "ring_public": "45% 30%",
+    "road_duo": "50% 3%",
+    "sac_couleur": "55% 16%",
+    "sac_nb": "55% 24%",
+    "sparring_nb": "50% 38%",
+    "sourire": "50% 15%"
+  },
+  "photo_focus_note": "Point d'intérêt de chaque photo (object-position CSS : x% y%), pour que les visages restent dans le cadre quel que soit le format. Dans Marine Ford OS : champs focus_x / focus_y du média."
 }

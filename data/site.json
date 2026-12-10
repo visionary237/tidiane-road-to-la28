@@ -32,7 +32,7 @@
     }
   },
   "management": {
-    "name": "Marine Ford — Talent Hunter",
+    "name": "Marine Ford Talent",
     "contact": "Resnick Njeke",
     "email": "marinefordmanagement@gmail.com",
     "phone": "07 64 46 94 42",
@@ -466,9 +466,9 @@
       "year": 2026,
       "type": "gala",
       "status": "a-venir",
-      "title": "Gala du 19 décembre",
+      "title": "Gala de boxe d’Elbeuf",
       "summary": "Prochain combat. Prochain chapitre.",
-      "body": "19 décembre 2026. Tidiane remonte sur le ring pour un gala. Lieu et adversaire seront révélés ici dès leur confirmation. Le reste s'écrira sur le ring.",
+      "body": "19 décembre 2026. Tidiane remonte sur le ring au gala de boxe d’Elbeuf, organisé avec son club, le ROAD. L’adversaire sera annoncé ici dès sa confirmation.",
       "photos": [
         "profil_dore"
       ],
@@ -482,9 +482,9 @@
       "source": "Communiqué par le management",
       "world": "trials",
       "marker": "boss",
-      "place": "Lieu à confirmer",
+      "place": "Elbeuf",
       "journal": {
-        "text": "19 décembre : je remonte sur le ring. Le lieu sera annoncé très vite. Dans ma tête, le combat a déjà commencé.",
+        "text": "19 décembre : je remonte sur le ring à Elbeuf, avec mon club, le ROAD. Dans ma tête, le combat a déjà commencé.",
         "author": "tidiane",
         "status": "a-valider",
         "origin": "management"

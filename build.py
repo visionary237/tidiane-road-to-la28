@@ -268,7 +268,7 @@ pages["index.html"] = ("Tidiane Diop — Road to LA28",
 </section>
 {f'''<section class="next" aria-label="Prochaine échéance"><div class="wrap">
   <p class="count"><span data-countdown="{NX['date']}">—</span><small>jours</small></p>
-  <div class="stack-sm"><span class="label">Prochaine échéance · {esc(NX['date_label'])}</span><h3>{esc(NX['title'])}</h3><p class="muted">{esc(NX['summary'])} Lieu à confirmer.</p></div>
+  <div class="stack-sm"><span class="label">Prochaine échéance · {esc(NX['date_label'])}</span><h3>{esc(NX['title'])}</h3><p class="muted">{esc(NX['summary'])} {esc(NX.get('place') or 'Lieu à confirmer')}.</p></div>
   {status_tag(NX['status'])}
   <a class="btn btn-line btn-sm" href="road-to-la28.html#{NX['id']}">Voir l’étape</a>
 </div></section>''' if NX else ''}

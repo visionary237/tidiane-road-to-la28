@@ -68,7 +68,7 @@ async def main():
         await v.keyboard.press("ArrowRight")
         check("VICE-CHAMPION" in (await v.inner_text("#v-card .c-title")).upper(), "voyage : flèche droite inopérante")
         check("Vice-champion de Normandie · 60 kg" in await v.inner_text("#v-card"), "voyage : résultat officiel absent")
-        await v.click('.r-dot[data-i="13"]')
+        await v.click('.r-dot[data-i="14"]')
         await v.wait_for_timeout(400)
         check("rien n'est acquis" in (await v.inner_text("#v-card")).replace("’", "'").lower(), "voyage LA28 : l'objectif ne doit pas paraître acquis")
         check(await v.is_visible('#v-card a.c-next[href="devenir-partenaire.html"]'), "voyage : appel « Rejoindre ma conquête » absent à la dernière étape")
@@ -92,7 +92,7 @@ async def main():
         check("Reprendre" in await v.inner_text("#v-start"), "voyage : « Reprendre mon voyage » absent au retour")
         await v.goto(BASE + "road-to-la28.html#gala-19-decembre")
         await v.wait_for_timeout(2500)
-        check("GALA" in (await v.inner_text("#v-card .c-title")).upper() and await v.is_hidden("#v-intro"), "voyage : lien direct vers une étape inopérant")
+        check("ELBEUF" in (await v.inner_text("#v-card .c-title")).upper() and await v.is_hidden("#v-intro"), "voyage : lien direct vers une étape inopérant")
         await v.screenshot(path=os.path.join(OUT, "voyage-desktop.jpg"), type="jpeg", quality=72)
         await g.close()
         # Mobile tactile

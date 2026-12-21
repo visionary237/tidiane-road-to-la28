@@ -93,6 +93,13 @@ def json_script():
 
 
 ALT = {
+    "elbeuf_victoire": "L’arbitre lève le bras de Tidiane, en violet, après sa victoire au gala d’Elbeuf",
+    "elbeuf_trophee": "Tidiane, mains bandées, pose avec son trophée accoudé aux cordes du ring",
+    "elbeuf_frappe": "Tidiane, en violet, touche son adversaire en rouge au gala d’Elbeuf",
+    "elbeuf_garde": "Tidiane en garde face à son adversaire, l’arbitre derrière eux",
+    "elbeuf_face": "Tidiane et son adversaire face à face sur le ring du gala d’Elbeuf",
+    "elbeuf_regard": "Tidiane fixe son adversaire à travers les cordes",
+    "elbeuf_coach": "Tidiane, tout sourire, avec son coach après sa victoire",
     "portrait_nb": "Tidiane Diop souriant, gants aux mains, bras posés sur les cordes du ring",
     "sourire": "Tidiane souriant en salle, mains bandées",
     "garde": "Tidiane en garde sur le ring, lumière turquoise",
@@ -322,7 +329,7 @@ pages["index.html"] = ("Tidiane Diop — Road to LA28",
 
 # ---------------------------------------------------------------- l'athlète
 titles_rows = "".join(
-    f'<tr><td>{esc(t["year"])}</td><td>Championnat de Normandie</td><td>{esc(t["category"])}</td><td><b>{esc(t["title"])}</b></td><td class="muted">{esc(t["source"])}</td></tr>'
+    f'<tr><td>{esc(t["year"])}</td><td>{esc(t.get("competition", "Championnat de Normandie"))}</td><td>{esc(t["category"])}</td><td><b>{esc(t["title"])}</b></td><td class="muted">{esc(t["source"])}</td></tr>'
     for t in P["titles"])
 pages["athlete.html"] = ("L’athlète — Tidiane Diop",
  "Qui est Tidiane Diop : son parcours du Sénégal au Havre, son palmarès vérifié, son équipe, sa philosophie et ses valeurs.",
@@ -490,7 +497,7 @@ def episode_article(i, e):
     <div class="actions"><a class="btn btn-line btn-sm" href="road-to-la28.html#{e['id']}">Voir l’étape dans le voyage</a><button class="btn btn-line btn-sm" type="button" data-share="ep-{no}" data-title="{esc(e['title'])}">Partager</button></div>
     <nav class="ep-nav" aria-label="Épisodes voisins">
       {f'<a href="#ep-{prev_e["episode"]:02d}">← Épisode {prev_e["episode"]:02d} · {esc(prev_e["title"])}</a>' if prev_e else '<span></span>'}
-      {f'<a href="#ep-{next_e["episode"]:02d}">Épisode {next_e["episode"]:02d} · {esc(next_e["title"])} →</a>' if next_e else '<span class="muted">Prochain épisode après le gala du 19 décembre</span>'}
+      {f'<a href="#ep-{next_e["episode"]:02d}">Épisode {next_e["episode"]:02d} · {esc(next_e["title"])} →</a>' if next_e else '<span class="muted">Prochain épisode : la victoire d’Elbeuf</span>'}
     </nav>
   </div>
   <div class="c-7-13 ep-gallery">{gal}</div>
@@ -508,7 +515,7 @@ pages["journal.html"] = ("Journal de bord — Tidiane Diop",
   <nav class="episodes" aria-label="Liste des épisodes">{ep_rows}</nav>
 </div></section>
 {''.join(episode_article(i, e) for i, e in enumerate(EPISODES))}
-{cta_band('La suite s’écrit le 19 décembre', 'Prochaine étape : le gala du 19 décembre 2026. Le prochain épisode paraît juste après.', ('road-to-la28.html', 'Suivre le voyage'), ('index.html#newsletter-form', 'Recevoir les nouvelles'))}""", None, True)
+{cta_band('Victoire à Elbeuf', 'Le 19 décembre 2026, Tidiane a remporté son combat au gala de boxe d’Elbeuf. Revivez l’étape dans le voyage.', ('road-to-la28.html#gala-19-decembre', 'Revivre la victoire'), ('index.html#newsletter-form', 'Recevoir les nouvelles'))}""", None, True)
 
 # ---------------------------------------------------------------- média
 GALLERY = [
@@ -704,8 +711,8 @@ pages["dossier-sponsoring.html"] = ("Dossier sponsoring — Tidiane Diop",
 </div></section>
 <section class="section alt"><div class="wrap stack-lg">
   <div class="cols-2">
-    <div class="stack-sm"><p class="label">Palmarès vérifié</p><h3>Vice-champion de Normandie · 60 kg · 2025</h3><p class="muted">Justificatif officiel disponible sur demande.</p></div>
-    <div class="stack-sm"><p class="label">Calendrier prévisionnel</p><h3>Gala du 19 décembre 2026</h3><p class="muted">Puis la Coupe de Normandie en février 2027 (date à confirmer). Championnats et Coupe de France 2027 : participation non confirmée.</p></div>
+    <div class="stack-sm"><p class="label">Palmarès vérifié</p><h3>Vice-champion de Normandie · 60 kg · 2025</h3><p class="muted">Victoire au gala de boxe d’Elbeuf le 19 décembre 2026. Justificatifs disponibles sur demande.</p></div>
+    <div class="stack-sm"><p class="label">Calendrier prévisionnel</p><h3>Coupe de Normandie · février 2027</h3><p class="muted">Date à confirmer. Championnats et Coupe de France 2027 : participation non confirmée.</p></div>
   </div>
   <div class="stack"><p class="label">Audience et statistiques réelles</p>{stats_html()}</div>
 </div></section>

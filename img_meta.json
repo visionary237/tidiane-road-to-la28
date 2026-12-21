@@ -74,5 +74,33 @@
 "pattes": [
 1320,
 1400
+],
+"elbeuf_victoire": [
+1600,
+1067
+],
+"elbeuf_trophee": [
+1600,
+1067
+],
+"elbeuf_frappe": [
+1600,
+1066
+],
+"elbeuf_garde": [
+1600,
+1066
+],
+"elbeuf_face": [
+1600,
+1066
+],
+"elbeuf_regard": [
+1600,
+1066
+],
+"elbeuf_coach": [
+1600,
+1066
 ]
 }

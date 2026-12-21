@@ -462,7 +462,9 @@ async function World3D(api) {
   const samples = curve.getSpacedPoints(600);
   const tFor = (p) => { let best = 0, bd = Infinity; samples.forEach((q, k) => { const d = q.distanceToSquared(p); if (d < bd) { bd = d; best = k; } }); return best / 600; };
   for (let i = 0; i < pts.length; i++) tAt[i] = tFor(pts[i]);
-  const tCur = tAt[current] || 0;
+  // La route pleine va jusqu'à la dernière étape vécue (terminée ou en cours), les pointillés au-delà.
+  const reached = steps.reduce((m, s, i) => (s.status === "termine" || s.status === "en-cours" ? i : m), current);
+  const tCur = tAt[reached] || 0;
   const donePts = samples.filter((_, k) => k / 600 <= tCur + 1e-4);
   if (donePts.length > 1) {
     const doneCurve = new THREE.CatmullRomCurve3(donePts);

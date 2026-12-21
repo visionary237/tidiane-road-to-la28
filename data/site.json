@@ -20,10 +20,18 @@
     "ambition": "Los Angeles 2028, un objectif sportif, pas une qualification acquise.",
     "titles": [
       {
+        "year": "2026",
+        "competition": "Gala de boxe d’Elbeuf · 19 décembre",
+        "title": "Victoire",
+        "category": "60 kg",
+        "source": "Communiqué par le management, photos de la remise du trophée"
+      },
+      {
         "year": "2025",
         "title": "Vice-champion de Normandie",
         "category": "60 kg",
-        "source": "Communiqué par le management, justificatif officiel à joindre"
+        "source": "Communiqué par le management, justificatif officiel à joindre",
+        "competition": "Championnat de Normandie"
       }
     ],
     "socials": {
@@ -460,37 +468,73 @@
       "cover_is_illustration": false
     },
     {
+      "id": "planete-fitness",
+      "date": "2026-12-07",
+      "date_label": "7 décembre 2026",
+      "year": 2026,
+      "type": "collaboration",
+      "status": "termine",
+      "world": "preparation",
+      "marker": "checkpoint",
+      "title": "Planète Fitness rejoint l’équipe",
+      "place": "Le Havre",
+      "summary": "Deuxième partenaire officiel : la préparation physique.",
+      "body": "7 décembre 2026. Planète Fitness Le Havre devient partenaire officiel de Tidiane. Après l’assiette avec Brothers Kitchen, la salle prend en charge un autre pilier de la préparation : le physique.",
+      "photos": [],
+      "cover": "halteres",
+      "cover_is_illustration": true,
+      "videos": [],
+      "result": null,
+      "partners": [
+        "planete-fitness"
+      ],
+      "episode": null,
+      "source": "Annonce Instagram @tidiboy29 du 7 décembre 2026",
+      "journal": {
+        "text": "Planète Fitness me rejoint. Après l’assiette, le physique : j’ai maintenant une vraie salle derrière ma préparation. L’équipe se construit, pas à pas.",
+        "author": "tidiane",
+        "status": "a-valider",
+        "origin": "management"
+      }
+    },
+    {
       "id": "gala-19-decembre",
       "date": "2026-12-19",
       "date_label": "19 décembre 2026",
       "year": 2026,
       "type": "gala",
-      "status": "a-venir",
-      "title": "Gala de boxe d’Elbeuf",
-      "summary": "Prochain combat. Prochain chapitre.",
-      "body": "19 décembre 2026. Tidiane remonte sur le ring au gala de boxe d’Elbeuf, organisé avec son club, le ROAD. L’adversaire sera annoncé ici dès sa confirmation.",
+      "status": "termine",
+      "title": "Victoire à Elbeuf",
+      "summary": "Main levée et trophée : victoire au gala de boxe d’Elbeuf.",
+      "body": "19 décembre 2026. Au gala de boxe d’Elbeuf, Tidiane monte sur le ring sous les couleurs de son club, le ROAD (Ring Olympique Alain Dessaux). À l’issue du combat, l’arbitre lui lève le bras : victoire, et un trophée pour finir l’année.",
       "photos": [
-        "profil_dore"
+        "elbeuf_victoire",
+        "elbeuf_trophee",
+        "elbeuf_frappe",
+        "elbeuf_garde",
+        "elbeuf_face",
+        "elbeuf_regard",
+        "elbeuf_coach"
       ],
       "videos": [],
-      "result": null,
+      "result": "Victoire · gala de boxe d’Elbeuf",
       "partners": [
         "brothers-kitchen",
         "planete-fitness"
       ],
       "episode": null,
-      "source": "Communiqué par le management",
+      "source": "Communiqué par le management, photos du gala publiées par @tidiboy29 et @g4b1_visuals",
       "world": "trials",
-      "marker": "boss",
+      "marker": "victory",
       "place": "Elbeuf",
       "journal": {
-        "text": "19 décembre : je remonte sur le ring à Elbeuf, avec mon club, le ROAD. Dans ma tête, le combat a déjà commencé.",
+        "text": "Victoire à Elbeuf. Le bras levé, le trophée dans les mains, avec mon club, le ROAD. Je l’avais dit : le combat avait déjà commencé dans ma tête. On finit l’année debout, et on continue.",
         "author": "tidiane",
         "status": "a-valider",
         "origin": "management"
       },
-      "cover": "sparring_nb",
-      "cover_is_illustration": true
+      "cover": "elbeuf_trophee",
+      "cover_is_illustration": false
     },
     {
       "id": "cfa-2027",
@@ -758,7 +802,14 @@
     "sac_couleur": "55% 16%",
     "sac_nb": "55% 24%",
     "sparring_nb": "50% 38%",
-    "sourire": "50% 15%"
+    "sourire": "50% 15%",
+    "elbeuf_victoire": "30% 25%",
+    "elbeuf_trophee": "55% 30%",
+    "elbeuf_frappe": "50% 45%",
+    "elbeuf_garde": "25% 35%",
+    "elbeuf_face": "20% 32%",
+    "elbeuf_regard": "55% 40%",
+    "elbeuf_coach": "42% 28%"
   },
   "photo_focus_note": "Point d'intérêt de chaque photo (object-position CSS : x% y%), pour que les visages restent dans le cadre quel que soit le format. Dans Marine Ford OS : champs focus_x / focus_y du média."
 }

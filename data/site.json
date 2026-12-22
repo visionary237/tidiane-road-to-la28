@@ -506,7 +506,7 @@
       "status": "termine",
       "title": "Victoire à Elbeuf",
       "summary": "Main levée et trophée : victoire au gala de boxe d’Elbeuf.",
-      "body": "19 décembre 2026. Au gala de boxe d’Elbeuf, Tidiane monte sur le ring sous les couleurs de son club, le ROAD (Ring Olympique Alain Dessaux). À l’issue du combat, l’arbitre lui lève le bras : victoire, et un trophée pour finir l’année.",
+      "body": "19 décembre 2026. Au gala de boxe d’Elbeuf, Tidiane monte sur le ring avec ses clubs, le ROAD (Ring Olympique Alain Dessaux) et le HAC. À l’issue du combat, l’arbitre lui lève le bras : victoire, et un trophée pour finir l’année.",
       "photos": [
         "elbeuf_victoire",
         "elbeuf_trophee",
@@ -528,7 +528,7 @@
       "marker": "victory",
       "place": "Elbeuf",
       "journal": {
-        "text": "Victoire à Elbeuf. Le bras levé, le trophée dans les mains, avec mon club, le ROAD. Je l’avais dit : le combat avait déjà commencé dans ma tête. On finit l’année debout, et on continue.",
+        "text": "Victoire à Elbeuf. Le bras levé, le trophée dans les mains, avec mes clubs, le ROAD et le HAC. Je l’avais dit : le combat avait déjà commencé dans ma tête. On finit l’année debout, et on continue.",
         "author": "tidiane",
         "status": "a-valider",
         "origin": "management"

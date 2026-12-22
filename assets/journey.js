@@ -104,7 +104,26 @@ function Voyage(D) {
     rail.querySelectorAll(".r-dot").forEach((d) => d.setAttribute("aria-current", +d.dataset.i === i ? "step" : "false"));
     rail.querySelectorAll(".r-ch").forEach((c) => c.classList.toggle("is-active", c.dataset.w === s.world));
   }
+  /* Objectifs voilés : fiche dédiée, sans date réelle */
+  const secrets = D.secrets || [];
+  function openSecret(k) {
+    const x = secrets[k];
+    if (!x) return;
+    hideIntro();
+    const named = x.mode === "dateHidden" && x.title;
+    card.innerHTML = `<div class="c-body c-secret">
+      <p class="c-kicker"><span>Objectif voilé</span></p>
+      <h2 class="c-title${named ? "" : " is-veiled"}"${named ? "" : ' aria-label="Objectif secret"'}>${named ? esc(x.title) : '<span aria-hidden="true">Objectif secret</span>'}</h2>
+      <p class="c-veil" aria-label="Date pas encore dévoilée"><span aria-hidden="true">00 · 00 · 0000</span></p>
+      <p class="c-quote muted">${esc(x.hint)}</p>
+      <div class="c-actions"><button type="button" class="btn btn-primary c-next" data-back>Revenir à la route <span class="arrow" aria-hidden="true">→</span></button></div>
+    </div>`;
+    card.hidden = false;
+    rail.querySelectorAll(".r-dot").forEach((d) => d.setAttribute("aria-current", "false"));
+    if (world3d) world3d.focusSecret(k);
+  }
   card.addEventListener("click", (e) => {
+    if (e.target.closest("[data-back]")) return go(at > -1 ? at : current, "card");
     const g = e.target.closest("[data-go]");
     if (g && !g.disabled) return go(+g.dataset.go, "card");
     if (e.target.closest("[data-more]")) openDrawer();
@@ -247,6 +266,7 @@ function Voyage(D) {
   const api = {
     steps, worlds, current, voyage,
     onPick: (i) => go(i, "world"),
+    secrets, onSecret: (k) => openSecret(k),
     onInteract: () => voyage.classList.add("touched"),
   };
   document.documentElement.classList.add("voyage-ready");
@@ -272,6 +292,7 @@ async function World3D(api) {
   let THREE;
   try { THREE = await import("./vendor/three.module.min.js"); } catch (e) { return null; }
   const { steps, worlds, current, voyage } = api;
+  const secrets = api.secrets || [];
   const canvas = $("#v-canvas"), labels = $("#v-labels");
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
@@ -454,6 +475,39 @@ async function World3D(api) {
     return { el, p: new THREE.Vector3(w._center.x, islandTop + 7 + w._r * 0.15, w._center.z - w._r * 0.55) };
   });
 
+  /* Objectifs voilés : îlots dans la brume, hors de la route */
+  const secretMarks = secrets.map((x, k) => {
+    const g = new THREE.Group(); g.position.set(x.x, 0, x.z);
+    const rand = rng(300 + k * 11), r = 3.2 + rand() * 1.6;
+    [1, 0.7].forEach((kk, li) => {
+      const geo = new THREE.ExtrudeGeometry(blob(r, 400 + k * 7 + li, kk), { depth: 0.6, bevelEnabled: false, curveSegments: 3 });
+      geo.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.75, 0.08, 0.1 + li * 0.04), roughness: 1, transparent: true, opacity: 0.75 }));
+      m.position.y = li * 0.6 - 0.3; g.add(m);
+    });
+    const top = 0.9;
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.28, 4.2, 10, 1, true),
+      new THREE.MeshBasicMaterial({ color: VHI, map: glowTex, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    beam.position.y = top + 2.1; g.add(beam);
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.5, 0), new THREE.MeshStandardMaterial({ color: VIOLET, emissive: VIOLET, emissiveIntensity: 0.6, flatShading: true, transparent: true, opacity: 0.8, wireframe: x.mode === "hidden" }));
+    gem.position.y = top + 4.6; g.add(gem);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(2.2, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.y = top + 3; hit.userData.secret = k; g.add(hit); pickables.push(hit);
+    scene.add(g);
+    for (let i = 0; i < 3; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: fogTex, transparent: true, depthWrite: false, opacity: 0.85 }));
+      const sz = 9 + rand() * 6; sp.scale.set(sz, sz * 0.5, 1);
+      sp.position.set(x.x + (rand() - 0.5) * 6, 1.2 + rand() * 2.5, x.z + (rand() - 0.5) * 6);
+      sp.userData.base = sp.position.clone(); sp.userData.ph = rand() * 6;
+      scene.add(sp); mists.push(sp);
+    }
+    const label = document.createElement("div");
+    label.className = "w-label is-secret" + (x.mode === "hidden" ? " is-veiled" : "");
+    label.innerHTML = `<span class="w-in"><span class="w-t">${x.mode === "dateHidden" && x.title ? `${esc(x.title)} · <i class="w-blur">00 · 00</i>` : '<i class="w-blur">Objectif secret</i>'}</span></span>`;
+    labels.appendChild(label);
+    return { gem, pos: new THREE.Vector3(x.x, top, x.z), top: new THREE.Vector3(x.x, top + 5.4, x.z), label };
+  });
+
   /* Route : parcourue (pleine) et à venir (pointillés) */
   const pts = beacons.map((b) => b.pos.clone().add(new THREE.Vector3(0, 0.35, 0)));
   const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
@@ -482,15 +536,30 @@ async function World3D(api) {
   scene.add(spark);
 
   /* Caméra : vols entre les étapes, exploration libre au doigt ou à la souris */
-  const center = new THREE.Vector3();
-  worlds.forEach((w) => center.add(w._center));
-  center.divideScalar(worlds.length);
+  // Vue d'ensemble : cadrée sur toute la carte, objectifs voilés compris
+  const box = new THREE.Box3();
+  worlds.forEach((w) => box.expandByPoint(w._center));
+  secretMarks.forEach((m) => box.expandByPoint(m.pos));
+  const center = box.getCenter(new THREE.Vector3()).setY(islandTop);
+  const span = Math.max(box.max.x - box.min.x, box.max.z - box.min.z);
+  const farR = () => Math.min(170, Math.max(isDesk() ? 78 : 115, span * (isDesk() ? 0.82 : 1.25)));
   const cam = { target: center.clone(), theta: -0.55, phi: 0.78, radius: 120 };
-  const want = { target: center.clone(), theta: -0.55, phi: 0.92, radius: isDesk() ? 78 : 115 };
+  const want = { target: center.clone(), theta: -0.55, phi: 0.92, radius: farR() };
   let auto = true, active = -1, userMoved = false;
 
+  let activeSecret = -1;
+  function focusSecret(k) {
+    const m = secretMarks[k]; if (!m) return;
+    active = -1; activeSecret = k; auto = false;
+    want.target.copy(m.pos).add(new THREE.Vector3(0, 2, 0));
+    want.phi = 1.08; want.radius = isDesk() ? 26 : 32;
+    beacons.forEach((x) => x.label.classList.remove("is-active"));
+    secretMarks.forEach((x, j) => x.label.classList.toggle("is-active", j === k));
+    wake();
+  }
   function focus(i, instant) {
-    active = i; auto = false;
+    active = i; auto = false; activeSecret = -1;
+    secretMarks.forEach((x) => x.label.classList.remove("is-active"));
     const b = beacons[i];
     want.target.copy(b.pos).add(new THREE.Vector3(0, 1.6, 0));
     const nxt = beacons[i + 1] || beacons[i - 1];
@@ -507,8 +576,9 @@ async function World3D(api) {
     wake();
   }
   function overview() {
-    active = -1;
-    want.target.copy(center); want.phi = 0.92; want.radius = isDesk() ? 78 : 115;
+    active = -1; activeSecret = -1;
+    secretMarks.forEach((x) => x.label.classList.remove("is-active"));
+    want.target.copy(center); want.phi = 0.92; want.radius = farR();
     beacons.forEach((x) => x.label.classList.remove("is-active"));
     wake();
   }
@@ -556,25 +626,73 @@ async function World3D(api) {
   }, { passive: false });
 
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  function hitAt(e) {
+  function hitObj(e) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const h = ray.intersectObjects(pickables, false)[0];
-    return h ? h.object.userData.i : -1;
+    return h ? h.object : null;
   }
-  function pick(e) { const i = hitAt(e); if (i > -1) api.onPick(i); }
+  function hitAt(e) { const h = hitObj(e); return h && h.userData.i !== undefined ? h.userData.i : -1; }
+  function pick(e) {
+    const h = hitObj(e);
+    if (h && h.userData.secret !== undefined) api.onSecret(h.userData.secret);
+    else if (h && h.userData.i !== undefined) api.onPick(h.userData.i);
+  }
   let hovered = -1;
   function hover(e) {
     if (e.pointerType === "touch") return;
-    const i = hitAt(e);
+    const ho = hitObj(e);
+    canvas.style.cursor = ho ? "pointer" : "grab";
+    const i = ho && ho.userData.i !== undefined ? ho.userData.i : -1;
     if (i !== hovered) {
       if (hovered > -1) beacons[hovered].label.classList.remove("is-hover");
       hovered = i;
       if (i > -1) beacons[i].label.classList.add("is-hover");
-      canvas.style.cursor = i > -1 ? "pointer" : "grab";
       wake();
     }
+  }
+
+  /* Boussole de cap (façon jeu vidéo) : suit la caméra ; Los Angeles et la prochaine étape y sont marquées */
+  const compassEl = voyage.querySelector(".v-compass");
+  const track = compassEl && compassEl.querySelector(".vc-track");
+  const headingEl = compassEl && compassEl.querySelector(".vc-deg");
+  const PX = 3; // pixels par degré
+  if (track) {
+    const names = { 0: "N", 45: "NE", 90: "E", 135: "SE", 180: "S", 225: "SO", 270: "O", 315: "NO" };
+    let html = "";
+    for (let d = -360; d <= 720; d += 15) {
+      const n = ((d % 360) + 360) % 360;
+      html += `<span class="vc-tick${names[n] ? " is-card" : ""}${n === 0 ? " is-n" : ""}" style="left:${(d + 360) * PX}px">${names[n] ? `<em>${names[n]}</em>` : ""}</span>`;
+    }
+    track.innerHTML = html;
+  }
+  const goalIdx = steps.findIndex((s) => s.status === "objectif" && /los angeles|la28/i.test((s.title || "") + " " + (s.id || "")));
+  const goalI = goalIdx > -1 ? goalIdx : steps.length - 1;
+  const goalPos = beacons[goalI].pos;
+  const markGoal = compassEl && compassEl.querySelector(".vc-goal");
+  const markNext = compassEl && compassEl.querySelector(".vc-next");
+  const bearingTo = (p) => (Math.atan2(p.x - camera.position.x, -(p.z - camera.position.z)) * 180) / Math.PI;
+  const wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
+  function updateCompass() {
+    if (!compassEl || !track) return;
+    const w = compassEl.clientWidth, half = w / 2;
+    const heading = (((Math.atan2(cam.target.x - camera.position.x, -(cam.target.z - camera.position.z)) * 180) / Math.PI) + 360) % 360;
+    track.style.transform = `translateX(${half - (heading + 360) * PX}px)`;
+    if (headingEl) headingEl.textContent = `${String(Math.round(heading) % 360).padStart(3, "0")}°`;
+    const place = (el, p) => {
+      if (!el) return;
+      if (!p) { el.style.opacity = "0"; return; }
+      const rel = wrap(bearingTo(p) - heading);
+      const clamped = Math.max(-half / PX + 6, Math.min(half / PX - 6, rel));
+      el.style.transform = `translateX(${half + clamped * PX}px)`;
+      el.style.opacity = "1";
+      el.classList.toggle("is-edge", clamped !== rel);
+    };
+    place(markGoal, goalPos);
+    const nextIdx = active > -1 ? active + 1 : current + 1;
+    place(markNext, beacons[nextIdx] && nextIdx !== goalI ? beacons[nextIdx].pos : null);
+    compassEl.classList.toggle("on-course", Math.abs(wrap(bearingTo(goalPos) - heading)) < 8);
   }
 
   /* Taille, décalage de cadrage (la carte d'étape ne cache pas la balise) */
@@ -659,7 +777,18 @@ async function World3D(api) {
       b.label.style.opacity = on ? "" : "0";
       if (on) b.label.style.transform = `translate(${x}px, ${y}px)`;
     });
-    const far = active < 0 || cam.radius > 50;
+    secretMarks.forEach((m, k) => {
+      if (!reduce) { m.gem.rotation.y = t * 0.5 + k; m.gem.position.y = 5.5 + Math.sin(t * 1.3 + k) * 0.25; }
+      v.copy(m.top).project(camera);
+      const x = ((v.x + 1) / 2) * rect.width, y = ((1 - v.y) / 2) * rect.height;
+      const near = camera.position.distanceTo(m.top) < (isDesk() ? 70 : 60);
+      let on = (k === activeSecret || near || active < 0) && v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && y > (isDesk() ? 150 : 170);
+      if (on && k !== activeSecret) { const box = [x - 60, y - 40, x + 60, y - 10]; if (placed.some((p) => box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1])) on = false; else placed.push(box); }
+      m.label.style.opacity = on ? "" : "0";
+      if (on) m.label.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    updateCompass();
+    const far = (active < 0 && activeSecret < 0) || cam.radius > 50;
     chapterLabels.forEach((c) => {
       const d = project(c.p, c.el, far);
       c.el.style.setProperty("--d", String(Math.max(0.55, Math.min(1.2, 70 / d))));
@@ -674,7 +803,7 @@ async function World3D(api) {
   }
   resize();
   wake();
-  return { focus, overview };
+  return { focus, focusSecret, overview };
 }
 
 /* ---------------- Démarrage ---------------- */

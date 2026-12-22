@@ -77,7 +77,10 @@ async def main():
         check(await v.is_visible("#v-drawer") and "ce qui s’est passé" in (await v.inner_text("#v-drawer")).lower(), "voyage : la fiche complète ne s'ouvre pas")
         await v.screenshot(path=os.path.join(OUT, "voyage-desktop-fiche.jpg"), type="jpeg", quality=72)
         await v.keyboard.press("Escape")
-        await v.wait_for_timeout(400)
+        try:
+            await v.wait_for_selector("#v-drawer", state="hidden", timeout=3000)
+        except Exception:
+            pass
         check(await v.is_hidden("#v-drawer"), "voyage : Échap ne ferme pas la fiche")
         # clic sur une balise du monde 3D (projection de la balise « Tidiane est ici »)
         await v.click("#v-overview")

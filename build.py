@@ -86,7 +86,7 @@ def mgmt_name():
 
 def json_script():
     """Données publiques embarquées dans la page (lues par site.js, remplaçables par un endpoint)."""
-    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "photo_focus", "events")}
+    pub = {k: DATA[k] for k in ("meta", "profile", "stats", "partners", "event_types", "statuses", "worlds", "photo_focus", "events", "secrets")}
     pub["management"] = {k: M[k] for k in ("name", "url")}
     raw = json.dumps(pub, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/json" id="site-data">{raw}</script>'
@@ -439,6 +439,13 @@ pages["road-to-la28.html"] = ("Le voyage — Journal de bord de Tidiane Diop · 
   <div class="v-hud">
     <p class="v-chapter" id="v-chapter" aria-live="polite"><span class="mono">Journal de bord</span><strong>De Dakar à Los Angeles</strong></p>
     <div class="v-tools"><button class="v-tool" type="button" id="v-overview">Vue d’ensemble</button><a class="v-tool" href="#toutes-les-etapes">Toutes les étapes</a></div>
+  </div>
+  <div class="v-compass" role="img" aria-label="Boussole : cap sur Los Angeles">
+    <div class="vc-track" aria-hidden="true"></div>
+    <span class="vc-goal" aria-hidden="true"><i>◆</i><b>Los Angeles</b></span>
+    <span class="vc-next" aria-hidden="true"><i>●</i><b>Prochaine étape</b></span>
+    <span class="vc-center" aria-hidden="true"></span>
+    <span class="vc-deg" aria-hidden="true">000°</span>
   </div>
   <div class="v-intro" id="v-intro">
     <div class="v-intro-in">

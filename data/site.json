@@ -811,5 +811,37 @@
     "elbeuf_regard": "55% 40%",
     "elbeuf_coach": "42% 28%"
   },
-  "photo_focus_note": "Point d'intérêt de chaque photo (object-position CSS : x% y%), pour que les visages restent dans le cadre quel que soit le format. Dans Marine Ford OS : champs focus_x / focus_y du média."
+  "photo_focus_note": "Point d'intérêt de chaque photo (object-position CSS : x% y%), pour que les visages restent dans le cadre quel que soit le format. Dans Marine Ford OS : champs focus_x / focus_y du média.",
+  "secrets_note": "Objectifs voilés sur la carte : aucune date réelle ici. mode dateHidden = nom visible, date floutée ; hidden = nom et date floutés. x/z = position sur la carte.",
+  "secrets": [
+    {
+      "id": "hyrox",
+      "mode": "dateHidden",
+      "title": "HYROX",
+      "hint": "Un nouveau terrain d’endurance. La date sera dévoilée au bon moment.",
+      "x": 47,
+      "z": -4
+    },
+    {
+      "id": "secret-1",
+      "mode": "hidden",
+      "hint": "Un objectif se prépare dans la brume. Il sera révélé quand il sera prêt.",
+      "x": 74,
+      "z": -30
+    },
+    {
+      "id": "secret-2",
+      "mode": "hidden",
+      "hint": "Plus loin sur la carte, un autre cap attend son heure.",
+      "x": 24,
+      "z": -66
+    },
+    {
+      "id": "secret-3",
+      "mode": "hidden",
+      "hint": "Au bord du monde connu. Rien n’est encore écrit ici.",
+      "x": 92,
+      "z": -60
+    }
+  ]
 }
